@@ -137,11 +137,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em)}
 .va b{color:var(--em2)}
 html:not([lang=ru]) .ru-only{display:none}
 /* about */
-.intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.intro h2{grid-column:1/-1}
-.me{grid-column:1/-1;display:flex;align-items:center;gap:20px;margin:8px 0 18px}
-.ph{width:clamp(88px,10vw,120px);aspect-ratio:1;border-radius:50%;flex:none;padding:3px;background:linear-gradient(135deg,var(--em),var(--vi2));box-shadow:0 0 40px -10px var(--vi)}
-.ph span,.ph img{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0d1324;object-fit:cover;font:600 28px "JetBrains Mono",monospace;color:var(--mut)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.abl{display:grid;gap:16px;align-content:start}
+.abl .hi{margin:0 0 4px;font-size:clamp(32px,4vw,48px);line-height:1.1}
+.abp{margin:0;position:relative;border-radius:26px;padding:3px;background:linear-gradient(160deg,var(--em),#60A5FA 45%,var(--vi2));box-shadow:0 0 60px -12px rgba(157,78,221,.7),0 0 40px -16px rgba(0,245,160,.6)}
+.abp img{display:block;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:50% 20%;border-radius:23px}
 .hi{font-size:clamp(26px,3vw,34px);font-weight:700;margin:0}
 .glow{margin:0;padding:clamp(20px,2.6vw,30px);border-radius:20px;font-size:17px;line-height:1.65;color:#E2E8F0;background:linear-gradient(135deg,rgba(0,245,160,.09),rgba(96,165,250,.06),rgba(157,78,221,.13));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 60px -34px var(--vi)}
 .glow.wide{grid-column:1/-1}
@@ -160,7 +160,7 @@ html:not([lang=ru]) .ru-only{display:none}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:10px;background:#0d1324;border:1px solid rgba(52,211,153,.4);color:var(--em2);transition:.25s;z-index:20}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 footer{padding:28px 24px 40px;text-align:center;color:var(--mut);font-size:14px}
-@media(max-width:900px){.ctop,.ev,.vpn,.intro{grid-template-columns:minmax(0,1fr)}.tcs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.abp{order:-1;max-width:460px;width:100%;justify-self:center}.abp img{aspect-ratio:4/5;height:auto}.ctop,.ev,.vpn,.intro{grid-template-columns:minmax(0,1fr)}.tcs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.two,.chs{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr);gap:18px}.flow::before{top:10px;bottom:30px;inset-inline:6px auto;width:2px;height:auto;background:linear-gradient(var(--vi),var(--vi2))}.fs{padding-top:0;padding-inline-start:30px}.ol{columns:1}.hd .btn{display:none}}
 @media(max-width:480px){.tcs{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.hd .brand span.t{display:none}}
@@ -297,10 +297,12 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
 <section id="about">
   <div class="wrap">
     <div class="intro">
-      <h2 data-k="aH">Обо мне</h2>
-      <div class="me"><div class="ph" id="ph"><img src="rem.jpg" width="360" height="360" alt="Рэм Морев"></div><p class="hi" data-k="i0">Я Рэм. Мне 59.</p></div>
-      <p class="glow" data-k="i1">За жизнь я примерил много масок: отличник, хулиган, футболист, студент, предприниматель, миллионер, беглец, разыскиваемый Интерполом, браконьер-пират в Азии, эмигрант, водитель такси и, наконец, заключённый в Южной Корее. Последняя — стандартный финал для того ритма, в котором я жил. Каждая маска чему-то учила. Некоторые — очень долго. Не все пункты этого резюме стоит обсуждать здесь, но скучным его точно не назовёшь.</p>
-      <p class="glow" data-k="i2a">Тогда я решил, что на мой век хватит, и судьба сделала мне подарок, которого не было ни в одной маске. Сначала — безумно красивую любимую женщину: судьба явно знала, с чего начинать. Потом близких людей, которые стали родными. Потом вернула детей, на которых раньше не хватало времени. Теперь оно есть, и они приезжают ко мне в гости. Крышу над головой, на этот раз без решёток. И главную роскошь: заботиться о тех, кого люблю, и самому выбирать, с кем общаться.</p>
+      <div class="abl">
+        <p class="hi" data-k="i0">Я Рэм. Мне 59.</p>
+        <p class="glow" data-k="i1">За жизнь я примерил много масок: отличник, хулиган, футболист, студент, предприниматель, миллионер, беглец, разыскиваемый Интерполом, браконьер-пират в Азии, эмигрант, водитель такси и, наконец, заключённый в Южной Корее. Последняя — стандартный финал для того ритма, в котором я жил. Каждая маска чему-то учила. Некоторые — очень долго. Не все пункты этого резюме стоит обсуждать здесь, но скучным его точно не назовёшь.</p>
+        <p class="glow" data-k="i2a">Тогда я решил, что на мой век хватит, и судьба сделала мне подарок, которого не было ни в одной маске. Сначала — безумно красивую любимую женщину: судьба явно знала, с чего начинать. Потом близких людей, которые стали родными. Потом вернула детей, на которых раньше не хватало времени. Теперь оно есть, и они приезжают ко мне в гости. Крышу над головой, на этот раз без решёток. И главную роскошь: заботиться о тех, кого люблю, и самому выбирать, с кем общаться.</p>
+      </div>
+      <figure class="abp"><img src="rem-big.jpg" width="600" height="750" alt="Рэм Морев"></figure>
       <p class="qbig" data-k="iq">Оказалось, счастье — это когда никуда не нужно бежать. Когда ты остановился, и тебе просто хорошо. Без причины и без цели. Просто хорошо.</p>
       <p class="glow wide" data-k="i2b">Именно забота привела меня в мир искусства и творчества. А там меня ждал ИИ. Эту маску я надел последней, и, кажется, она наконец по размеру: человек, который превращает идеи в работающие проекты. Ниже о том, как я её примерял.</p>
     </div>
