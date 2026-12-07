@@ -315,9 +315,9 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
       <h2 data-k="cH">Есть интересный удалённый проект? Давайте обсудим.</h2>
       <p class="sub" data-k="cP">Напишите пару строк о задаче. Отвечу и предложу, с чего начать.</p>
       <div class="row">
-        <button class="btn main" id="copy" type="button"><span class="mono" style="font-size:15px">ReUspex@gmail.com</span> · <span data-k="cp">Скопировать</span></button>
+        <button class="btn main" id="copy" type="button"><span class="mono" style="font-size:15px">hello@askremai.com</span> · <span data-k="cp">Скопировать</span></button>
         <a class="btn em" href="https://wa.me/972503980909" target="_blank" rel="noopener">WhatsApp <span class="mono" dir="ltr">+972 50-398-0909</span></a>
-        <a class="btn" href="mailto:ReUspex@gmail.com" data-k="mail">Написать письмо</a>
+        <a class="btn" href="mailto:hello@askremai.com" data-k="mail">Написать письмо</a>
       </div>
     </div>
   </div>
@@ -367,7 +367,7 @@ hrs.addEventListener("input",upd);upd();
 
 const toast=document.getElementById("toast");let tt;
 document.getElementById("copy").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText("ReUspex@gmail.com")}catch(e){const ta=document.createElement("textarea");ta.value="ReUspex@gmail.com";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}
+  try{await navigator.clipboard.writeText("hello@askremai.com")}catch(e){const ta=document.createElement("textarea");ta.value="hello@askremai.com";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}
   toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800);
 });
 }
