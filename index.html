@@ -198,7 +198,7 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
   <div class="wrap hd">
     <a class="brand" href="#top" aria-label="Рэм Морев"><img class="logo" src="logo-rm.png" width="360" height="208" alt="RM"><span class="tagline" data-k="role">Внедрение ИИ в любые цифровые проекты</span></a>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="he" aria-pressed="false">HE</button><button data-l="es" aria-pressed="false">ES</button></div>
-    <a class="btn" href="#contact" data-k="cta">Написать мне →</a>
+    <a class="btn cpm" href="mailto:hello@askremai.com" data-k="cta">Написать мне →</a>
   </div>
 </header>
 
@@ -317,7 +317,7 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
     <div class="close" id="contact"><h2 class="clh" data-k="clH">Задавайте вопросы и предлагайте. Комментарии читаю сам.</h2>
       <div class="nic">
         <a class="ni wa" href="https://wa.me/972503980909" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg><span class="mono">WhatsApp</span></a>
-        <a class="ni ml" id="copy" href="mailto:hello@askremai.com" aria-label="hello@askremai.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></svg><span class="mono">hello@askremai.com</span></a>
+        <a class="ni ml cpm" id="copy" href="mailto:hello@askremai.com" aria-label="hello@askremai.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></svg><span class="mono">hello@askremai.com</span></a>
       </div>
       <p data-k="cl">Мне интересно всё, где есть чему научиться. Если у вас такой проект, пишите. Скучные тоже присылайте: вдруг они только притворяются.</p></div>
   </div>
@@ -381,11 +381,11 @@ const upd=()=>{const h=+hrs.value,n=Math.min(30,Math.round(h*4.3/3));hv.textCont
 hrs.addEventListener("input",upd);upd();
 
 const toast=document.getElementById("toast");let tt;
-document.getElementById("copy").addEventListener("click",async()=>{
+document.querySelectorAll(".cpm").forEach(el=>el.addEventListener("click",async()=>{
   /* also opens mail client via href */
   try{await navigator.clipboard.writeText("hello@askremai.com")}catch(e){const ta=document.createElement("textarea");ta.value="hello@askremai.com";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}
   toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800);
-});
+}));
 setLang(D[saved]?saved:"en");
 }
 </script>
