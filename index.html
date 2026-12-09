@@ -123,6 +123,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(5,8,20,.72);backdrop-fil
 @media(prefers-reduced-motion:reduce){.ni{animation:none;transition:none}}
 .p3txt{display:grid;gap:12px;max-width:78ch;color:#CBD5E1}
 .tvid{margin-top:8px;border-radius:14px;overflow:hidden;border:1px solid rgba(0,245,160,.3);box-shadow:0 0 40px -12px rgba(0,245,160,.5)}.tvid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.cards3 .card.hl{grid-column:1/-1;text-align:center;padding:clamp(24px,3vw,40px);background:linear-gradient(135deg,rgba(0,245,160,.16),rgba(96,165,250,.1),rgba(157,78,221,.22));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 70px -20px var(--vi),0 0 50px -26px var(--em)}
+.cards3 .card.hl p{font-size:clamp(22px,2.8vw,34px);line-height:1.25;font-weight:700;color:#F8FAFC;text-shadow:var(--gl-big);max-width:30ch;margin:0 auto;text-wrap:balance}
 .ytp{color:#F8FAFC;font-weight:600;margin-top:6px;text-shadow:var(--gl-sm)}
 .btn.yt{display:inline-flex;align-items:center;gap:10px}
 .close p{font-size:inherit;line-height:inherit}
@@ -141,7 +143,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em)}
 .cell{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:background .3s,box-shadow .3s}
 .cell.on{background:linear-gradient(135deg,rgba(0,245,160,.55),rgba(157,78,221,.6));box-shadow:0 0 14px -4px var(--em)}
 /* tested */
-.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{padding:24px}
 .card h3{margin-bottom:10px}
 .card p{color:#CBD5E1}
@@ -244,17 +246,17 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
       <div class="tcs"><button class="tc" data-s="0"><span class="mono">00:00</span><span data-k="tc1">История и магазин «до»</span></button><button class="tc" data-s="66"><span class="mono">01:06</span><span data-k="tc2">Фото «До и После»</span></button><button class="tc" data-s="85"><span class="mono">01:25</span><span data-k="tc3">Живой запуск: от полки до Etsy</span></button><button class="tc" data-s="127"><span class="mono">02:07</span><span data-k="tc4">Проверка черновика и публикация</span></button></div>
       <div class="tabs">
         <div class="tl" role="tablist">
-          <button role="tab" aria-selected="true" aria-controls="t1" id="tb1" data-k="x1">Что умеет</button>
+          <button role="tab" aria-selected="true" aria-controls="t3" id="tb3" data-k="x3">Технологии и архитектура</button>
           <button role="tab" aria-selected="false" aria-controls="t2" id="tb2" data-k="x2">Инженерные решения</button>
-          <button role="tab" aria-selected="false" aria-controls="t3" id="tb3" data-k="x3">Технологии и архитектура</button>
+          <button role="tab" aria-selected="false" aria-controls="t1" id="tb1" data-k="x1">Что умеет</button>
         </div>
-        <div class="tp" id="t1" role="tabpanel" aria-labelledby="tb1">
+        <div class="tp" id="t1" role="tabpanel" aria-labelledby="tb1" hidden>
           <div class="grid3"><div class="mini"><b data-k="k1h">Разбор описания.</b><p data-k="k1">Читает .docx и вытаскивает название, материал, обжиг, цвет, размеры, год, цену и количество.</p></div><div class="mini"><b data-k="k2h">Учится на магазине.</b><p data-k="k2">Анализирует 20–30 активных листингов и берёт у похожих категорию, профиль доставки, срок подготовки и автопродление. Жёстко зашитых настроек нет.</p></div><div class="mini"><b data-k="k3h">Тексты.</b><p data-k="k3">Генерирует заголовок, описание, 13 тегов и материалы через OpenAI с учётом «памяти магазина» и стиля товара (wood-fired, wabi-sabi, минимализм). Если ИИ недоступен, включаются локальные шаблоны.</p></div><div class="mini"><b data-k="k4h">Фото.</b><p data-k="k4">Обрабатывает каждое фото ИИ-редактором в квадрат 1024×1024 и ранжирует кадры, выбирая главное фото и порядок галереи.</p></div><div class="mini"><b data-k="k5h">Видео.</b><p data-k="k5">Через ffmpeg вписывает ролик в 1080×1080 (H.264) без обрезки и проверяет требования Etsy (3–15 с, до 100 МБ).</p></div><div class="mini"><b data-k="k6h">Атрибуты.</b><p data-k="k6">Заполняет цвет, размеры в см и объём в мл через таксономию Etsy.</p></div><div class="mini"><b data-k="k7h">Отчёт.</b><p data-k="k7">Выгружает всё в черновик по API и пишет product_report.md: что применено, какие были предупреждения и подтверждение, что публикация не вызывалась.</p></div></div>
         </div>
         <div class="tp" id="t2" role="tabpanel" aria-labelledby="tb2" hidden>
           <div class="grid3"><div class="mini"><b data-k="e1h">Безопасность по умолчанию.</b><p data-k="e1">Только черновики, публикация не вызывается, активные листинги используются только на чтение.</p></div><div class="mini"><b data-k="e2h">Работа без ИИ.</b><p data-k="e2">Каждый ИИ-шаг имеет запасной вариант.</p></div><div class="mini"><b data-k="e3h">Настройки из данных магазина.</b><p data-k="e3">Они берутся из самого магазина, а не из жёстких констант.</p></div><div class="mini"><b data-k="e4h">Прозрачный отчёт.</b><p data-k="e4">Каждый запуск сопровождается отчётом с предупреждениями.</p></div></div>
         </div>
-        <div class="tp" id="t3" role="tabpanel" aria-labelledby="tb3" hidden>
+        <div class="tp show" id="t3" role="tabpanel" aria-labelledby="tb3">
           <div class="chips" dir="ltr"><span>Python 3</span><span>Etsy Open API v3</span><span>OAuth 2.0 + PKCE</span><span>ngrok</span><span>OpenAI API</span><span>ffmpeg</span><span>Pillow</span><span>requests</span></div>
           <p class="note" data-k="x4">Что ещё в проекте</p>
           <p class="note" data-k="x4n">Более 60 модулей, около 7 тыс. строк кода. Эти модули я не запускал, описываю по структуре.</p>
