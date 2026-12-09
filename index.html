@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Рэм Морев</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="artifact-thumbnail" href="hero-ai.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Jura:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(5,8,20,.72);backdrop-fil
 .hd{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:14px}
 .brand{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);text-decoration:none;margin-inline-end:auto}
 .tagline{font-family:Jura,Rubik,sans-serif;font-weight:600;font-size:clamp(13px,1.5vw,17px);letter-spacing:.06em;color:#F8FAFC;text-shadow:0 0 1px rgba(255,255,255,.7),0 0 10px rgba(0,245,160,.6),0 0 22px rgba(157,78,221,.55);line-height:1.2}
-.logo{height:30px;width:auto;flex:none;filter:drop-shadow(0 0 4px rgba(0,245,160,.8)) drop-shadow(0 0 12px rgba(157,78,221,.7))}
+.logo{height:52px;width:52px;flex:none;border-radius:50%;filter:drop-shadow(0 0 6px rgba(96,165,250,.7)) drop-shadow(0 0 14px rgba(157,78,221,.5))}
 .lang{display:flex;gap:2px;padding:3px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .lang button{font:500 12px "JetBrains Mono",monospace;min-width:38px;min-height:32px;border:0;border-radius:7px;background:none;color:var(--mut);cursor:pointer}
 .lang button[aria-pressed=true]{background:rgba(255,255,255,.1);color:var(--ink)}
@@ -184,7 +184,7 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--mut);font-size:14px}
 @media(max-width:900px){.abp{order:-1;max-width:460px;width:100%;justify-self:center}.abp img{aspect-ratio:4/5;height:auto}.ctop,.ev,.vpn,.intro{grid-template-columns:minmax(0,1fr)}.tcs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.two,.chs{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr);gap:18px}.flow::before{top:10px;bottom:30px;inset-inline:6px auto;width:2px;height:auto;background:linear-gradient(var(--vi),var(--vi2))}.fs{padding-top:0;padding-inline-start:30px}.ol{columns:1}.hd .btn{display:none}}
-@media(max-width:480px){.tcs{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.tagline{letter-spacing:.03em}.logo{height:24px}}
+@media(max-width:480px){.tcs{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.tagline{letter-spacing:.03em}.logo{height:36px;width:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tp.show{animation:none}.cell,.btn,.toast{transition:none}}
 /* neon type system: one large format, one small format */
 :root{--gl-big:0 0 1px rgba(255,255,255,.6),0 0 10px rgba(255,255,255,.25),0 0 22px rgba(0,245,160,.45),0 0 44px rgba(157,78,221,.45);--gl-sm:0 0 8px rgba(192,132,252,.35),0 0 18px rgba(0,245,160,.12)}
@@ -203,7 +203,7 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
 <body>
 <header>
   <div class="wrap hd">
-    <a class="brand" href="#top" aria-label="Рэм Морев"><img class="logo" src="logo-rm.png" width="360" height="208" alt="RM"><span class="tagline" data-k="role">Внедрение ИИ в любые цифровые проекты</span></a>
+    <a class="brand" href="#top" aria-label="Рэм Морев"><img class="logo" src="logo-rm2.png" width="192" height="192" alt="RM"><span class="tagline" data-k="role">Внедрение ИИ в любые цифровые проекты</span></a>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="he" aria-pressed="false">HE</button><button data-l="es" aria-pressed="false">ES</button></div>
     <a class="btn cpm" href="mailto:hello@askremai.com" data-k="cta">Написать мне →</a>
   </div>
