@@ -260,20 +260,48 @@ header{background:rgba(5,10,28,.82)}
 .si{box-shadow:0 0 0 1px var(--cb),0 0 30px 0 var(--cg),inset 0 0 20px -6px var(--cg)!important}
 @media (max-width:720px){.tagline{font-size:clamp(19px,5.6vw,24px)!important}.ai{min-width:32px;height:26px;font-size:13px}}
 @media (max-width:720px){.q-studio,.q-trading{grid-column:1/-1;justify-content:flex-start;text-align:start;min-height:52px;padding:8px 14px;gap:12px;font-size:15px}}.qn{hyphens:manual!important}
+
+/* --- header v5: dropdown lang + burger --- */
+.hd{position:relative;flex-wrap:nowrap!important;justify-content:space-between}
+.brand{flex:1 1 auto!important;justify-content:flex-start!important;min-width:0}
+.tagline{text-align:start!important}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ldd{position:relative}
+.lcur,.burg{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;min-width:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(147,197,253,.45);background:rgba(15,23,42,.7);color:#fff;font:700 15px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px -4px rgba(96,165,250,.8),inset 0 0 14px -6px rgba(96,165,250,.9);transition:box-shadow .2s,border-color .2s}
+.lcur:hover,.burg:hover,.lcur[aria-expanded=true],.burg[aria-expanded=true]{border-color:#93C5FD;box-shadow:0 0 0 1px #60A5FA,0 0 26px -2px rgba(96,165,250,.9)}
+.lcur svg{width:20px;height:20px;color:#93C5FD;filter:drop-shadow(0 0 5px #60A5FA)}
+.lcur i{font-style:normal;font-size:11px;opacity:.8;transition:transform .2s}
+.lcur[aria-expanded=true] i{transform:rotate(180deg)}
+.burg{padding:0;width:46px;flex-direction:column;gap:5px}
+.burg span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;box-shadow:0 0 6px #60A5FA;transition:transform .25s,opacity .2s}
+.burg[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burg[aria-expanded=true] span:nth-child(2){opacity:0}
+.burg[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.ldd .lang{display:none!important;position:absolute;top:calc(100% + 8px);inset-inline-end:0;flex-direction:column;gap:4px;width:150px;max-width:none;margin:0;padding:6px;z-index:30;background:rgba(8,13,32,.97)!important;box-shadow:0 18px 40px -10px #000,0 0 24px -8px rgba(96,165,250,.7)}
+.ldd.open .lang{display:flex!important}
+.ldd .lang button{width:100%;min-height:42px!important;justify-content:center}
+.hd .qnav{display:none!important;position:absolute;top:calc(100% + 1px);inset-inline-end:16px;width:min(440px,calc(100vw - 32px));grid-template-columns:1fr!important;gap:10px;margin:0;padding:14px;border-radius:16px;z-index:25;background:rgba(8,13,32,.97);border:1px solid rgba(147,197,253,.25);box-shadow:0 24px 60px -12px #000,0 0 30px -10px rgba(96,165,250,.7)}
+.hd .qnav.open{display:grid!important}
+.hd .qn{grid-column:auto!important;justify-content:flex-start!important;text-align:start!important;min-height:54px;padding:10px 16px!important;gap:12px!important;font-size:16px!important;flex-direction:row!important}
+@media (max-width:720px){.hd{gap:10px!important}.brand .logo{width:42px;height:42px}.tagline{font-size:clamp(15px,4.4vw,19px)!important}.lcur{padding:0 10px;height:42px}.lcur svg{display:none}.burg{width:42px;height:42px;min-width:42px}.hd .qnav{inset-inline-end:12px;width:calc(100vw - 24px)}}
+:target,#studio,#trading,#how,#about,#jump{scroll-margin-top:112px!important}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap hd">
     <a class="brand" href="#top" aria-label="Рэм Морев"><img class="logo" src="logo-rm2.png" width="192" height="192" alt="RM"><span class="tagline" data-k="role">Внедрение ИИ в цифровые проекты</span></a>
-    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="he" aria-pressed="false">HE</button><button data-l="es" aria-pressed="false">ES</button></div>
+    <div class="ctl">
+      <div class="ldd"><button class="lcur" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="lcur">EN</span><i aria-hidden="true">▾</i></button><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="he" aria-pressed="false">HE</button><button data-l="es" aria-pressed="false">ES</button></div></div>
+      <button class="burg" type="button" aria-expanded="false" aria-controls="jump" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="qnav" id="jump" aria-label="Sections"><a class="qn q-studio" href="#studio"><span class="ai" aria-hidden="true">AI</span><span data-k="n1">Автоматизация студии Геннадия Дворкина</span></a><a class="qn q-trading" href="#trading"><span class="ai" aria-hidden="true">AI</span><span data-k="n2">Алгоритмическая торговля</span></a><a class="qn q-how" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span data-k="n3">Мой опыт</span></a><a class="qn q-about" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-k="n4">Обо мне</span></a></nav>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <nav class="qnav" id="jump" aria-label="Sections"><a class="qn q-studio" href="#studio"><span class="ai" aria-hidden="true">AI</span><span data-k="n1">Автоматизация студии Геннадия Дворкина</span></a><a class="qn q-trading" href="#trading"><span class="ai" aria-hidden="true">AI</span><span data-k="n2">Алгоритмическая торговля</span></a><a class="qn q-how" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span data-k="n3">Мой опыт</span></a><a class="qn q-about" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-k="n4">Обо мне</span></a></nav>
     <div class="hv"><img src="hero-ai.jpg" width="1600" height="900" alt="ИИ для маркетплейсов и алгоритмической торговли"></div>
     <div class="hc">
       <h1 class="hl2"><span class="gr" data-k="h1a">ИИ — это несложно.</span> <span data-k="h1b">Мне понадобился год.</span> <span data-k="l1">Хотите так же? Отлично, начинайте сегодня.</span><br><span data-k="l2">Хотите результат побыстрее? Напишите, что нужно. Я подберу решение, мы обсудим, и я сделаю.</span></h1>
@@ -468,6 +496,18 @@ document.querySelectorAll(".cpm").forEach(el=>el.addEventListener("click",async(
 }));
 setLang(D[saved]?saved:"en");
 }
+
+(()=>{const dd=document.querySelector(".ldd"),lb=dd.querySelector(".lcur"),bg=document.querySelector(".burg"),nv=document.getElementById("jump");
+const sl=(o)=>{dd.classList.toggle("open",o);lb.setAttribute("aria-expanded",o)};
+const sm=(o)=>{nv.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)};
+lb.addEventListener("click",e=>{e.stopPropagation();sm(false);sl(!dd.classList.contains("open"))});
+bg.addEventListener("click",e=>{e.stopPropagation();sl(false);sm(!nv.classList.contains("open"))});
+dd.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("lcur").textContent=b.textContent;sl(false)}));
+nv.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>sm(false)));
+document.addEventListener("click",e=>{if(!dd.contains(e.target))sl(false);if(!nv.contains(e.target)&&e.target!==bg)sm(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){sl(false);sm(false)}});
+document.querySelectorAll('a.toj').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>sm(true),350)}));
+const cur=document.querySelector('.lang button[aria-pressed=true]');if(cur)document.getElementById("lcur").textContent=cur.textContent;})();
 </script>
 </body>
 </html>
