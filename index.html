@@ -271,7 +271,7 @@ p,li,.mini p,.sub,.note,.vq span,.va p,.ch p,.card p,.pc p,.intro .glow,.case .d
         <span class="badge"><span data-k="p3t">Личный проект</span></span>
         <h3 data-k="p3">Алгоритмический трейдинг</h3>
         <div class="p3txt"><p data-k="p3a">До сентября я строил роботов сам. С ChatGPT и Codex. Они писали код, я его чинил. Потом они чинили то, что я починил. Потом я чинил то, что они починили. Это называлось «автоматизация».</p><p data-k="p3b">В сентябре пришёл Claude Code и забрал рутину себе. Теперь у нас разделение труда: он пишет код, проверяет гипотезы и по ночам читает логи. А я ставлю задачи и отвечаю за деньги. То есть нервничаю. Тоже работа, между прочим.</p><p data-k="p3c">Рынок он не угадывает. Угадывать рынок может любой, у кого нет денег. Он проверяет правила и исполняет их. Как хороший бухгалтер: без фантазии, зато без иллюзий.</p><p data-k="p3e">За три месяца мы собрали двадцать гигабайт рыночных данных и проверили два десятка идей. Стакан, дельта, индикаторы, пин-бары, даже дали ИИ торговать самому. Всё ушло в корзину. В лучшем случае ноль. В худшем — тоже ноль, но с комиссией.</p><p data-k="p3f">Выжили три бота. Простые, как табуретка. Вход по расписанию. Выход вечером. Стоп на всю корзину. А перед важными новостями — пауза. Как у умного человека перед ответом жене.</p><p data-k="p3g">Сейчас они торгуют сами на трёх челленджах. FTMO: двести тысяч на золоте и сто тысяч на фунте. Topstep: пятьдесят тысяч на микро-золоте. Я в это время делаю самое трудное. Не мешаю.</p></div>
-        <div class="tvid"><video controls preload="metadata" playsinline poster="trading-poster.jpg" src="trading-demo.mp4"></video></div>
+        <div class="tvid"><video id="tv" controls preload="metadata" playsinline poster="trading-poster-en.jpg" src="trading-demo-en.mp4"></video></div>
         <p class="ytp" data-k="ytp">Как это работает вживую, рассказываю и показываю на YouTube.</p>
         <div class="row"><a class="btn em yt" href="https://www.youtube.com/@askremai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg><span data-k="yt">YouTube-канал ↗</span></a></div>
         <div class="status mono"><span class="dot"></span><span data-k="st3">3 робота в работе · проп-счета на $350 000</span></div>
@@ -349,6 +349,7 @@ const setLang=l=>{
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   try{localStorage.setItem("lang",l)}catch(e){}
   vidLang(l);
+  const tv=document.getElementById("tv");if(tv&&tv.getAttribute("src")!=="trading-demo-"+l+".mp4"){tv.pause();tv.setAttribute("poster","trading-poster-"+l+".jpg");tv.setAttribute("src","trading-demo-"+l+".mp4");tv.load()}
 };
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 let saved="en";try{saved=localStorage.getItem("lang")||"en"}catch(e){}
