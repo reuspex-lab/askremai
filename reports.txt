@@ -3,57 +3,29 @@
 // Первая строка отчёта — заголовок. Строки с | — таблица. Строки с "- " — пункты списка.
 // Переводы необязательны: [EN], [HE], [ES] на отдельной строке начинают версию на этом языке.
 =====
-Ежедневный отчёт роботов · 9 декабря 2026, 21:00
-Всё готово к 10 декабря. 12 роботов и надсмотрщик работают, три терминала MT5 подключены, автоторговля включена. Открытых позиций и висящих ордеров нет, все дни закрыты.
-| Счёт | Баланс | За сегодня |
-| FTMO $200K | $204,058 | +$1,999 |
-| FTMO $100K | $101,565 | +$1,549 |
-| Forex Club (демо) | $59,708 | +$3,904 |
-| Topstep $50K | $52,882 | +$302 |
-- FTMO $200K: золото закрыло день в плюс, +$1,999. Баланс $204,058, это уже больше двух процентов сверху от старта.
-- FTMO $100K: корзина фунта вышла в плюс. До $103K осталось около $1,435, после этого по плану включаем робота 1.
-- Topstep: до цели $53,000 осталось $118, это один тейк. Завтра в 12:00 по серверу сетка откроется как обычно, и при первом плюсе челлендж пройден.
-- Forex Club — демо-счёт без ограничений: здесь все роботы торгуют каждый день без выключения, это наш полигон для проверки.
-- Завтра важных новостей в нашем календаре нет.
+Ежедневный отчёт роботов · 11 декабря 2026
+- FTMO $100K — сделок: 10. Итог: −$34.38. День почти в ноль.
+- FTMO $200K — сделок: 6. Итог: +$1,046.83. Частичное восстановление после тяжёлого дня.
+- Topstep Combine — сделок: 1. Итог: −$965.68. Второй стоп подряд.
+- Forex Club (демо) — сделок: 14. Итог: +$3,253.34. Сильное восстановление после просадки.
 
-[EN]
-Daily robot report · 9 December 2026, 21:00
-All set for 10 December. 12 robots and the supervisor are running, three MT5 terminals are connected, auto-trading is on. No open positions or pending orders anywhere; every day is closed.
-| Account | Balance | Today |
-| FTMO $200K | $204,058 | +$1,999 |
-| FTMO $100K | $101,565 | +$1,549 |
-| Forex Club (demo) | $59,708 | +$3,904 |
-| Topstep $50K | $52,882 | +$302 |
-- FTMO $200K: gold closed the day in profit, +$1,999. The balance is $204,058, already more than two percent above the start.
-- FTMO $100K: the pound basket closed in profit. About $1,435 left to $103K; then, as planned, we switch on robot 1.
-- Topstep: $118 left to the $53,000 target, that’s one take-profit. Tomorrow at 12:00 server time the grid opens as usual, and the first profit passes the challenge.
-- Forex Club is a demo account with no limits: all the robots trade there every day without switching off. It’s our testing ground.
-- No major news in our calendar tomorrow.
+=====
+Ежедневный отчёт роботов · 10 декабря 2026
+- FTMO $100K — сделок: 7. Итог: +$86.48. Тяжёлый рыночный день, но счёт почти не затронут.
+- FTMO $200K — сделок: 14. Итог: −$7,102.87. Крупный разовый убыток на резком новостном движении рынка.
+- Topstep Combine — сделок: 1. Итог: −$952.26. Стоп сработал.
+- Forex Club (демо) — сделок: 38. Итог: −$9,511.36. Самый тяжёлый день за всю неделю, тот же рыночный всплеск.
 
-[HE]
-דוח רובוטים יומי · 9 בדצמבר 2026, 21:00
-הכול מוכן ל־10 בדצמבר. 12 רובוטים והמפקח פועלים, שלושה מסופי MT5 מחוברים, המסחר האוטומטי פעיל. אין פוזיציות פתוחות ואין פקודות ממתינות, כל הימים סגורים.
-| חשבון | יתרה | היום |
-| FTMO $200K | $204,058 | +$1,999 |
-| FTMO $100K | $101,565 | +$1,549 |
-| Forex Club (דמו) | $59,708 | +$3,904 |
-| Topstep $50K | $52,882 | +$302 |
-- FTMO $200K: הזהב סגר את היום ברווח, ‎+$1,999. היתרה $204,058, כבר יותר משני אחוזים מעל נקודת ההתחלה.
-- FTMO $100K: סל הפאונד נסגר ברווח. נשארו כ־$1,435 עד $103K, ואז, לפי התוכנית, מפעילים את רובוט 1.
-- Topstep: נשארו $118 עד היעד של $53,000, טייק־פרופיט אחד. מחר ב־12:00 לפי שעון השרת הרשת נפתחת כרגיל, והרווח הראשון מעביר את האתגר.
-- Forex Club הוא חשבון דמו בלי מגבלות: כל הרובוטים סוחרים בו כל יום בלי לכבות. זה מגרש הניסויים שלנו.
-- מחר אין חדשות חשובות ביומן שלנו.
+=====
+Ежедневный отчёт роботов · 8 декабря 2026
+- FTMO $100K — сделок: 1. Итог: −$2.50. Снова одна небольшая сделка, почти в ноль.
+- FTMO $200K — сделок: 6. Итог: +$2,058.63. Хороший день, счёт начал разгоняться.
+- Topstep Combine — сделок: 1. Итог: +$301.16. Ещё одна прибыльная сделка.
+- Forex Club (демо) — сделок: 12. Итог: +$719.80. Спокойный день, небольшой плюс.
 
-[ES]
-Informe diario de los robots · 9 de diciembre de 2026, 21:00
-Todo listo para el 10 de diciembre. Los 12 robots y el supervisor funcionan, tres terminales MT5 están conectadas y el trading automático está activado. No hay posiciones abiertas ni órdenes pendientes; todos los días están cerrados.
-| Cuenta | Saldo | Hoy |
-| FTMO $200K | $204,058 | +$1,999 |
-| FTMO $100K | $101,565 | +$1,549 |
-| Forex Club (demo) | $59,708 | +$3,904 |
-| Topstep $50K | $52,882 | +$302 |
-- FTMO $200K: el oro cerró el día en positivo, +$1,999. El saldo es de $204,058, ya más de un dos por ciento por encima del inicio.
-- FTMO $100K: la cesta de la libra cerró en positivo. Faltan unos $1,435 para llegar a $103K; después, según el plan, activamos el robot 1.
-- Topstep: faltan $118 para el objetivo de $53,000, es decir, un take profit. Mañana a las 12:00, hora del servidor, la rejilla se abre como siempre, y con la primera ganancia el desafío queda superado.
-- Forex Club es una cuenta demo sin límites: allí todos los robots operan cada día sin apagarse. Es nuestro campo de pruebas.
-- Mañana no hay noticias importantes en nuestro calendario.
+=====
+Ежедневный отчёт роботов · 7 декабря 2026
+- FTMO $100K — сделок: 1. Итог: −$2.50. Одна небольшая сделка, почти в ноль.
+- FTMO $200K — сделок: 0. Итог: $0.00. Первый день, сделок пока не было.
+- Topstep Combine — сделок: 1. Итог: +$300.58. Одна прибыльная сделка.
+- Forex Club (демо) — сделок: 12. Итог: +$1,354.30. Активный день, несколько сделок, по итогу уверенный плюс.
