@@ -856,7 +856,7 @@ const dateKey=title=>{const m=title.match(/(\d{1,2})\s+([а-яёА-ЯЁ]+)\s+(\d
 const WD={ru:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],en:["Mo","Tu","We","Th","Fr","Sa","Su"],he:["ב","ג","ד","ה","ו","ש","א"],es:["L","M","X","J","V","S","D"]};
 const YEAR=2026,MONTH=11;
 const rd=document.getElementById("rbDate");
-const showDay=key=>{const o=map[key];if(!o)return;selKey=key;const [src,ruOnly]=pick(o,lang);const r=render(src,true);document.getElementById("rpDay").replaceChildren(r.f);box.classList.toggle("rp-ruonly",ruOnly);
+const showDay=key=>{const o=map[key];if(!o)return;selKey=key;const [src,ruOnly]=pick(o,lang);const r=render(src,false);document.getElementById("rpDay").replaceChildren(r.f);box.classList.toggle("rp-ruonly",ruOnly);
  if(rd){const tt=r.title;rd.textContent=(tt.includes("·")?tt.split("·").pop().trim():tt).replace(/\s*(de\s+)?20\d\d/,"").trim()}
  document.querySelectorAll(".rcd.has").forEach(c=>c.setAttribute("aria-pressed",c.dataset.key===key?"true":"false"))};
 const buildCal=()=>{const grid=document.getElementById("rcalGrid"),wk=document.getElementById("rcalWk");if(!grid)return;grid.replaceChildren();wk.replaceChildren();
