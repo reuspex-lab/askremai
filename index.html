@@ -838,14 +838,14 @@ const cur=document.querySelector('.lang button[aria-pressed=true]');if(cur)docum
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const parse=txt=>txt.split(/\r?\n/).filter(s=>!/^\s*\/\//.test(s)).join("\n").split(/^\s*={3,}\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const o={};let cur="RU",buf=[];
  s.split("\n").forEach(line=>{const m=line.trim().match(/^\[(RU|EN|HE|ES)\]$/i);if(m){o[cur]=buf.join("\n").trim();cur=m[1].toUpperCase();buf=[]}else buf.push(line)});o[cur]=buf.join("\n").trim();for(const k in o)if(!o[k])delete o[k];return o});
-const render=(src,withHead)=>{const f=document.createDocumentFragment();const lines=src.split("\n");let i=0;while(i<lines.length&&!lines[i].trim())i++;
+const render=(src,withHead,skipProse)=>{const f=document.createDocumentFragment();const lines=src.split("\n");let i=0;while(i<lines.length&&!lines[i].trim())i++;
  const title=(lines[i]||"").trim();i++;if(withHead){const h=el("div","rph");h.append(el("span","dot"),el("h4",null,title));f.append(h)}
  let ul=null,tb=null,hdr=true;const flush=()=>{ul=null;tb=null;hdr=true};
  for(;i<lines.length;i++){const s=lines[i].trim();if(!s){flush();continue}
   if(s.includes("|")&&s.split("|").length>2){ul=null;if(!tb){const w=el("div","tw");const T=el("table");T.setAttribute("dir","ltr");w.append(T);f.append(w);tb=T}
    const cells=s.replace(/^\|/,"").replace(/\|$/,"").split("|").map(c=>c.trim());if(cells.every(c=>/^:?-{2,}:?$/.test(c)))continue;
    const tr=el("tr");cells.forEach(c=>{const td=el(hdr?"th":"td",null,c);if(!hdr&&/^\+\s?\$?\d/.test(c))td.className="pl";if(!hdr&&/^[-−]\s?\$?\d/.test(c))td.className="mn";tr.append(td)});tb.append(tr);hdr=false;continue}
-  tb=null;hdr=true;const b=s.match(/^[-•*]\s+(.*)$/);if(b){if(!ul){ul=el("ul");f.append(ul)}ul.append(el("li",null,b[1]));continue}
+  tb=null;hdr=true;if(skipProse)continue;const b=s.match(/^[-•*]\s+(.*)$/);if(b){if(!ul){ul=el("ul");f.append(ul)}ul.append(el("li",null,b[1]));continue}
   ul=null;f.append(el("p",null,s))}
  return {f,title}};
 const pick=(o,l)=>o[l.toUpperCase()]?[o[l.toUpperCase()],false]:[o.RU||Object.values(o)[0],l!=="ru"];
@@ -854,7 +854,7 @@ const dateKey=title=>{const m=title.match(/(\d{1,2})\s+([а-яёА-ЯЁ]+)\s+(\d
 const WD={ru:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],en:["Mo","Tu","We","Th","Fr","Sa","Su"],he:["ב","ג","ד","ה","ו","ש","א"],es:["L","M","X","J","V","S","D"]};
 const YEAR=2026,MONTH=11;
 const rd=document.getElementById("rbDate");
-const showDay=key=>{const o=map[key];if(!o)return;selKey=key;const [src,ruOnly]=pick(o,lang);const r=ruOnly?{f:document.createDocumentFragment(),title:(src.split("\n").find(l=>l.trim())||"").trim()}:render(src,false);document.getElementById("rpDay").replaceChildren(r.f);box.classList.toggle("rp-ruonly",ruOnly);
+const showDay=key=>{const o=map[key];if(!o)return;selKey=key;const [src,ruOnly]=pick(o,lang);const r=render(src,false,ruOnly);document.getElementById("rpDay").replaceChildren(r.f);box.classList.toggle("rp-ruonly",ruOnly);
  if(rd){const tt=r.title;rd.textContent=(tt.includes("·")?tt.split("·").pop().trim():tt).replace(/\s*(de\s+)?20\d\d/,"").trim()}
  document.querySelectorAll(".rcd.has").forEach(c=>c.setAttribute("aria-pressed",c.dataset.key===key?"true":"false"))};
 const buildCal=()=>{const grid=document.getElementById("rcalGrid"),wk=document.getElementById("rcalWk");if(!grid)return;grid.replaceChildren();wk.replaceChildren();
