@@ -83,6 +83,27 @@ th{font-size:14px;color:var(--mut)}
 td{font-size:16px}
 footer{font-size:16px}
 @media(max-width:480px){table{font-size:16px}td{font-size:16px}th,td{padding-inline:5px}.lang button{min-width:36px}.back{padding:0 10px}}
+/* 18.12 results table: Account · Trades · Day P&L · Balance */
+.rt{table-layout:auto;font-variant-numeric:tabular-nums}
+.rt th{font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.16)}
+.rt td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rt th:first-child,.rt td.an{text-align:left;padding-left:0}
+.rt th:last-child,.rt td:last-child{padding-right:0}
+.rt td.an{font:600 17px Manrope,system-ui,sans-serif;color:var(--ink);white-space:normal}
+.rt .num{display:inline-block;font:600 14px "JetBrains Mono",monospace;color:var(--mut);min-width:2.6em;margin-inline-end:8px}
+.rt td.n{font:600 16px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.rt td.bal{color:var(--ink)}
+.rt tbody tr:last-child td{border-bottom:0}
+@media(max-width:600px){
+ .rt thead{display:none}
+ .rt,.rt tbody{display:block}
+ .rt tr{display:grid;grid-template-columns:.7fr 1.2fr 1.3fr;gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+ .rt tbody tr:last-child{border-bottom:0}
+ .rt td{display:block;padding:0!important;border:0!important}
+ .rt td.an{grid-column:1/-1;margin-bottom:6px}
+ .rt td.n{text-align:left;font-size:16px}
+ .rt td.n::before{content:attr(data-l);display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+}
 </style>
 </head>
 <body>
@@ -134,9 +155,12 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 /* data: reports.txt — blocks separated by =====, first line DD.MM.YYYY, rows | account | trades | P&L | */
 let days={},keys=[],sel=null,view=null;
 const parse=t=>{const out={};t.split(/^=+\s*$/m).forEach(b=>{const ls=b.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));const m=ls[0]&&ls[0].match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return;
-  const rows=ls.slice(1).filter(l=>l.startsWith("|")).map(l=>l.split("|").map(c=>c.trim()).filter(Boolean));if(rows.length)out[m[3]+"-"+m[2]+"-"+m[1]]=rows});return out};
+  const rows=ls.slice(1).filter(l=>l.startsWith("|")).map(l=>l.split("|").map(c=>c.trim()).filter(Boolean)).filter(r=>r[0]&&r[0]!=="#"&&!/^account$/i.test(r[0]));if(rows.length)out[m[3]+"-"+m[2]+"-"+m[1]]=rows});return out};
 const ym=k=>k.slice(0,7);
-const money=c=>{const neg=/^[−-]/.test(c.trim());const v=Math.abs(parseFloat(c.replace(/[^0-9.]/g,""))||0);const f="$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});return v===0?[f,"zr"]:neg?["−"+f,"mn"]:["+"+f,"pl"]};
+const ACC={"#1":"FTMO $200K","#2":"Topstep $250K","#3":"Topstep $50K","#4":"Forex Club $50K Demo"};
+const fmt=c=>{const t=(c||"").replace(/[^0-9.]/g,"");const v=Math.abs(parseFloat(t)||0);const dec=/\.\d/.test(t)?2:0;return [v,"$"+v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})]};
+const money=c=>{const neg=/^\s*[−-]/.test(c||"");const [v,f]=fmt(c);return v===0?[f,"zr"]:neg?["−"+f,"mn"]:["+"+f,"pl"]};
+const H=["Account","Trades","Day P&L","Balance"];
 const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
   $("mon").textContent=String(M).padStart(2,"0")+"."+Y;
   const off=(new Date(Y,M-1,1).getDay()+6)%7,n=new Date(Y,M,0).getDate(),g=[];
@@ -150,7 +174,13 @@ const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
   $("prev").onclick=()=>{if(i>0){view=months[i-1];draw()}};$("next").onclick=()=>{if(i<months.length-1){view=months[i+1];draw()}};
   const box=$("day");box.replaceChildren();
   if(sel&&days[sel]){const q=sel.split("-");box.append(el("p","dt",q[2]+"."+q[1]+"."+q[0]));
-    const tb=el("table"),th=el("thead"),hr=el("tr");["Account","Trades","P&L"].forEach(h=>hr.append(el("th",null,h)));th.append(hr);tb.append(th);const bd=el("tbody");days[sel].forEach(r=>{const tr=el("tr");tr.append(el("td",null,r[0]||""),el("td",null,r[1]||"0"));const [v,c]=money(r[2]||"0");tr.append(el("td",c,v));bd.append(tr)});tb.append(bd);box.append(tb)}};
+    const tb=el("table","rt"),th=el("thead"),hr=el("tr");H.forEach(h=>hr.append(el("th",null,h)));th.append(hr);tb.append(th);const bd=el("tbody");
+    days[sel].forEach(r=>{const tr=el("tr");const id=/^#\d+$/.test(r[0])?r[0]:"";const nm=id?(ACC[id]||""):r[0];
+      const a=el("td","an");if(id)a.append(el("span","num",id));a.append(el("span","nm",nm));tr.append(a);
+      const four=r.length>=4;const t1=el("td","n",r[1]||"0");t1.dataset.l=H[1];tr.append(t1);
+      const [v,c]=money(r[2]||"0");const t2=el("td","n "+c,v);t2.dataset.l=H[2];tr.append(t2);
+      const t3=el("td","n bal",four?fmt(r[3])[1]:"—");t3.dataset.l=H[3];tr.append(t3);bd.append(tr)});
+    tb.append(bd);box.append(tb)}};
 const setLang=l=>{lang=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==="he"?"rtl":"ltr";document.title=t.doc;
   document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(v!=null)e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false"));
