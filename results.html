@@ -44,7 +44,7 @@ h1{margin:0 0 clamp(28px,4vw,40px);font-size:clamp(30px,4.4vw,44px);line-height:
 .acc b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600;flex:none}
 h2{margin:0 0 16px;font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spacing:-.01em}
 .calhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.mon{font-weight:700;font-size:16px;text-transform:capitalize}
+.mon{font:600 16px "JetBrains Mono",monospace}
 .nav{display:flex;gap:6px}
 .nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 .nav button:disabled{opacity:.3;cursor:default}
@@ -85,18 +85,17 @@ footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14
     <p data-k="about">Парк торговых ботов на базе Claude Code и MT5, который продолжает расти. Каждая идея сначала проверяется на исторических данных, а в работе боты следуют строгим правилам риска.</p>
     <div class="stat"><b>$500,000</b><span data-k="statL">на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k</span></div>
     <ul class="acc">
-      <li><b>#1</b><span data-k="a1">FTMO $100K — закрыт 16.12.2026</span></li>
+      <li><b>#1</b><span data-k="a1">FTMO $100K</span></li>
       <li><b>#2</b><span data-k="a2">FTMO $200K</span></li>
       <li><b>#3</b><span data-k="a3">Topstep $50K</span></li>
-      <li><b>#4</b><span data-k="a4">Forex Club — демо-счёт</span></li>
-      <li><b>#5</b><span data-k="a5">Topstep $250K — открыт 16.12.2026</span></li>
+      <li><b>#4</b><span data-k="a4">Forex Club</span></li>
+      <li><b>#5</b><span data-k="a5">Topstep $250K</span></li>
     </ul>
   </section>
 
   <section class="card" aria-labelledby="t2">
     <h2 id="t2" data-k="calH">Результаты по дням</h2>
     <div class="calhd"><span class="mon" id="mon"></span><div class="nav"><button type="button" id="prev" aria-label="‹">‹</button><button type="button" id="next" aria-label="›">›</button></div></div>
-    <div class="wk" id="wk"></div>
     <div class="grid" id="grid"></div>
     <div class="day" id="day" aria-live="polite"></div>
   </section>
@@ -108,19 +107,19 @@ footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14
 const T={
  ru:{back:"На главную",eyebrow:"ТРЕЙДИНГ · ТОРГОВЫЕ БОТЫ",title:"История результатов",aboutH:"Счета и боты",
   about:"Парк торговых ботов на базе Claude Code и MT5, который продолжает расти. Каждая идея сначала проверяется на исторических данных, а в работе боты следуют строгим правилам риска.",
-  statL:"на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k",a1:"FTMO $100K — закрыт 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — демо-счёт",a5:"Topstep $250K — открыт 16.12.2026",
+  statL:"на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"Результаты по дням",foot:"Рэм Морев · 2026",doc:"История результатов — AskRem AI",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],loc:"ru-RU"},
  en:{back:"Home",eyebrow:"TRADING · TRADING BOTS",title:"Results history",aboutH:"Accounts and bots",
   about:"A growing fleet of trading bots built on Claude Code and MT5. Every idea is tested on historical data first, and live bots follow strict risk rules.",
-  statL:"in paid challenges: Topstep $50k and $250k, FTMO $200k",a1:"FTMO $100K — closed 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — demo account",a5:"Topstep $250K — opened 16.12.2026",
+  statL:"in paid challenges: Topstep $50k and $250k, FTMO $200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"Daily results",foot:"Rem Morev · 2026",doc:"Results history — AskRem AI",wd:["Mo","Tu","We","Th","Fr","Sa","Su"],loc:"en-GB"},
  he:{back:"לדף הבית",eyebrow:"מסחר · בוטים למסחר",title:"היסטוריית תוצאות",aboutH:"חשבונות ובוטים",
   about:"צי הולך וגדל של בוטים למסחר המבוססים על Claude Code ו־MT5. כל רעיון נבדק קודם על נתונים היסטוריים, ובמסחר עצמו הבוטים פועלים לפי כללי סיכון קפדניים.",
-  statL:"באתגרים בתשלום: Topstep ‏$50k ו־$250k, ‏FTMO ‏$200k",a1:"FTMO $100K — נסגר 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — חשבון דמו",a5:"Topstep $250K — נפתח 16.12.2026",
+  statL:"באתגרים בתשלום: Topstep ‏$50k ו־$250k, ‏FTMO ‏$200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"תוצאות לפי ימים",foot:"רם מורב · 2026",doc:"היסטוריית תוצאות — AskRem AI",wd:["ב","ג","ד","ה","ו","ש","א"],loc:"he-IL"},
  es:{back:"Inicio",eyebrow:"TRADING · BOTS DE TRADING",title:"Historial de resultados",aboutH:"Cuentas y bots",
   about:"Una flota creciente de bots de trading basados en Claude Code y MT5. Cada idea se prueba primero con datos históricos, y en operación los bots siguen reglas de riesgo estrictas.",
-  statL:"en desafíos pagados: Topstep $50k y $250k, FTMO $200k",a1:"FTMO $100K — cerrada el 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — cuenta demo",a5:"Topstep $250K — abierta el 16.12.2026",
+  statL:"en desafíos pagados: Topstep $50k y $250k, FTMO $200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"Resultados por día",foot:"Rem Morev · 2026",doc:"Historial de resultados — AskRem AI",wd:["L","M","X","J","V","S","D"],loc:"es-ES"}
 };
 let lang="ru";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}
@@ -133,9 +132,9 @@ let days={},keys=[],sel=null,view=null;
 const parse=t=>{const out={};t.split(/^=+\s*$/m).forEach(b=>{const ls=b.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));const m=ls[0]&&ls[0].match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return;
   const rows=ls.slice(1).filter(l=>l.startsWith("|")).map(l=>l.split("|").map(c=>c.trim()).filter(Boolean));if(rows.length)out[m[3]+"-"+m[2]+"-"+m[1]]=rows});return out};
 const ym=k=>k.slice(0,7);
+const money=c=>{const neg=/^[−-]/.test(c);const v=Math.round(Math.abs(parseFloat(c.replace(/[^0-9.]/g,""))||0));return (neg&&v?"-":"+")+"$"+v};
 const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
-  $("mon").textContent=new Date(Y,M-1,1).toLocaleDateString(t.loc,{month:"long",year:"numeric"});
-  $("wk").replaceChildren(...t.wd.map(w=>el("span",null,w)));
+  $("mon").textContent=String(M).padStart(2,"0")+"."+Y;
   const off=(new Date(Y,M-1,1).getDay()+6)%7,n=new Date(Y,M,0).getDate(),g=[];
   for(let i=0;i<off;i++)g.push(el("span","d pad"));
   for(let d=1;d<=n;d++){const k=view+"-"+String(d).padStart(2,"0");
@@ -147,7 +146,7 @@ const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
   $("prev").onclick=()=>{if(i>0){view=months[i-1];draw()}};$("next").onclick=()=>{if(i<months.length-1){view=months[i+1];draw()}};
   const box=$("day");box.replaceChildren();
   if(sel&&days[sel]){const q=sel.split("-");box.append(el("p","dt",q[2]+"."+q[1]+"."+q[0]));
-    const tb=el("table");days[sel].forEach(r=>{const tr=el("tr");r.forEach((c,j)=>{const td=el("td",j===r.length-1?(/^[−-]/.test(c)?"mn":"pl"):null,c);tr.append(td)});tb.append(tr)});box.append(tb)}};
+    const tb=el("table");days[sel].forEach(r=>{const tr=el("tr");r.forEach((c,j)=>{const last=j===r.length-1;const td=el("td",last?(/^[−-]/.test(c)?"mn":"pl"):null,last?money(c):c);tr.append(td)});tb.append(tr)});box.append(tb)}};
 const setLang=l=>{lang=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==="he"?"rtl":"ltr";document.title=t.doc;
   document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(v!=null)e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false"));
