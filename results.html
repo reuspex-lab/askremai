@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>История результатов — AskRem AI</title>
+<meta name="description" content="Ежедневные результаты торговых ботов AskRem AI по счетам.">
+<link rel="canonical" href="https://askremai.com/results.html">
+<link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1116;--card:#151922;--line:rgba(255,255,255,.08);--ink:#F3F4F6;--mut:#9CA3AF;--acc:#10B981;--neg:#F87171;--col:760px;--gut:clamp(20px,5vw,32px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+[lang=he] body{font-family:Manrope,Rubik,system-ui,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:calc(var(--col) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-decoration:none;font-size:14px;font-weight:600}
+.back:hover{border-color:var(--acc);color:var(--acc)}
+[dir=rtl] .back .ar{transform:scaleX(-1);display:inline-block}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.brand img{height:28px;width:auto}
+.lang{display:flex;gap:2px;padding:3px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.lang button{font:600 12px "JetBrains Mono",monospace;min-width:36px;min-height:34px;border:0;border-radius:7px;background:none;color:var(--mut);cursor:pointer}
+.lang button[aria-pressed=true]{background:rgba(255,255,255,.08);color:var(--ink)}
+main{padding-block:clamp(48px,7vw,80px) clamp(72px,8vw,96px)}
+.eyebrow{color:var(--acc);font-size:12px;letter-spacing:.08em;margin:0 0 10px}
+h1{margin:0 0 clamp(28px,4vw,40px);font-size:clamp(30px,4.4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,28px)}
+.card+.card{margin-top:16px}
+.about p{margin:0;color:var(--ink);max-width:62ch;text-wrap:pretty}
+.stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:18px 0 4px}
+.stat b{font:600 clamp(26px,3.4vw,34px)/1.1 "JetBrains Mono",monospace;color:var(--acc)}
+.stat span{color:var(--mut);font-size:15px}
+.acc{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.acc li{display:flex;gap:10px}
+.acc b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600;flex:none}
+h2{margin:0 0 16px;font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spacing:-.01em}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mon{font-weight:700;font-size:16px;text-transform:capitalize}
+.nav{display:flex;gap:6px}
+.nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+[dir=rtl] .nav button{transform:scaleX(-1)}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,40px);gap:6px}
+.wk{margin-bottom:6px}.wk span{text-align:center;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
+.d{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid transparent;font:600 13px "JetBrains Mono",monospace;color:rgba(255,255,255,.22);padding:0;background:none}
+.d.pad{visibility:hidden}
+.d.has{color:var(--ink);background:rgba(255,255,255,.03);border-color:var(--line);cursor:pointer}
+.d.has:hover{border-color:var(--acc)}
+.d.has[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0E1116}
+.day{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.dt{font:600 14px "JetBrains Mono",monospace;color:var(--mut);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font:500 15px "JetBrains Mono",monospace;direction:ltr}
+td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td:first-child{color:var(--mut);width:22%}
+td:nth-child(2){width:22%}
+td.pl{color:var(--acc)}td.mn{color:var(--neg)}
+.empty{color:var(--mut)}
+footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:480px){.wk,.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.d{width:auto;aspect-ratio:1;height:auto}.brand span{display:none}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="back" href="index.html"><span class="ar" aria-hidden="true">←</span><span data-k="back">На главную</span></a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="he">HE</button><button data-l="es">ES</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow mono" data-k="eyebrow">ТРЕЙДИНГ · ТОРГОВЫЕ БОТЫ</p>
+  <h1 data-k="title">История результатов</h1>
+
+  <section class="card about" aria-labelledby="t1">
+    <h2 id="t1" data-k="aboutH">Счета и боты</h2>
+    <p data-k="about">Парк торговых ботов на базе Claude Code и MT5, который продолжает расти. Каждая идея сначала проверяется на исторических данных, а в работе боты следуют строгим правилам риска.</p>
+    <div class="stat"><b>$500,000</b><span data-k="statL">на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k</span></div>
+    <ul class="acc">
+      <li><b>#1</b><span data-k="a1">FTMO $100K — закрыт 16.12.2026</span></li>
+      <li><b>#2</b><span data-k="a2">FTMO $200K</span></li>
+      <li><b>#3</b><span data-k="a3">Topstep $50K</span></li>
+      <li><b>#4</b><span data-k="a4">Forex Club — демо-счёт</span></li>
+      <li><b>#5</b><span data-k="a5">Topstep $250K — открыт 16.12.2026</span></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2" data-k="calH">Результаты по дням</h2>
+    <div class="calhd"><span class="mon" id="mon"></span><div class="nav"><button type="button" id="prev" aria-label="‹">‹</button><button type="button" id="next" aria-label="›">›</button></div></div>
+    <div class="wk" id="wk"></div>
+    <div class="grid" id="grid"></div>
+    <div class="day" id="day" aria-live="polite"></div>
+  </section>
+</main>
+<footer data-k="foot">Рэм Морев · 2026</footer>
+
+<script>
+(()=>{
+const T={
+ ru:{back:"На главную",eyebrow:"ТРЕЙДИНГ · ТОРГОВЫЕ БОТЫ",title:"История результатов",aboutH:"Счета и боты",
+  about:"Парк торговых ботов на базе Claude Code и MT5, который продолжает расти. Каждая идея сначала проверяется на исторических данных, а в работе боты следуют строгим правилам риска.",
+  statL:"на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k",a1:"FTMO $100K — закрыт 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — демо-счёт",a5:"Topstep $250K — открыт 16.12.2026",
+  calH:"Результаты по дням",foot:"Рэм Морев · 2026",doc:"История результатов — AskRem AI",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],loc:"ru-RU"},
+ en:{back:"Home",eyebrow:"TRADING · TRADING BOTS",title:"Results history",aboutH:"Accounts and bots",
+  about:"A growing fleet of trading bots built on Claude Code and MT5. Every idea is tested on historical data first, and live bots follow strict risk rules.",
+  statL:"in paid challenges: Topstep $50k and $250k, FTMO $200k",a1:"FTMO $100K — closed 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — demo account",a5:"Topstep $250K — opened 16.12.2026",
+  calH:"Daily results",foot:"Rem Morev · 2026",doc:"Results history — AskRem AI",wd:["Mo","Tu","We","Th","Fr","Sa","Su"],loc:"en-GB"},
+ he:{back:"לדף הבית",eyebrow:"מסחר · בוטים למסחר",title:"היסטוריית תוצאות",aboutH:"חשבונות ובוטים",
+  about:"צי הולך וגדל של בוטים למסחר המבוססים על Claude Code ו־MT5. כל רעיון נבדק קודם על נתונים היסטוריים, ובמסחר עצמו הבוטים פועלים לפי כללי סיכון קפדניים.",
+  statL:"באתגרים בתשלום: Topstep ‏$50k ו־$250k, ‏FTMO ‏$200k",a1:"FTMO $100K — נסגר 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — חשבון דמו",a5:"Topstep $250K — נפתח 16.12.2026",
+  calH:"תוצאות לפי ימים",foot:"רם מורב · 2026",doc:"היסטוריית תוצאות — AskRem AI",wd:["ב","ג","ד","ה","ו","ש","א"],loc:"he-IL"},
+ es:{back:"Inicio",eyebrow:"TRADING · BOTS DE TRADING",title:"Historial de resultados",aboutH:"Cuentas y bots",
+  about:"Una flota creciente de bots de trading basados en Claude Code y MT5. Cada idea se prueba primero con datos históricos, y en operación los bots siguen reglas de riesgo estrictas.",
+  statL:"en desafíos pagados: Topstep $50k y $250k, FTMO $200k",a1:"FTMO $100K — cerrada el 16.12.2026",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club — cuenta demo",a5:"Topstep $250K — abierta el 16.12.2026",
+  calH:"Resultados por día",foot:"Rem Morev · 2026",doc:"Historial de resultados — AskRem AI",wd:["L","M","X","J","V","S","D"],loc:"es-ES"}
+};
+let lang="ru";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}
+if(!T[lang])lang="en";
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+/* data: reports.txt — blocks separated by =====, first line DD.MM.YYYY, rows | #N | trades | result | */
+let days={},keys=[],sel=null,view=null;
+const parse=t=>{const out={};t.split(/^=+\s*$/m).forEach(b=>{const ls=b.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));const m=ls[0]&&ls[0].match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return;
+  const rows=ls.slice(1).filter(l=>l.startsWith("|")).map(l=>l.split("|").map(c=>c.trim()).filter(Boolean));if(rows.length)out[m[3]+"-"+m[2]+"-"+m[1]]=rows});return out};
+const ym=k=>k.slice(0,7);
+const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
+  $("mon").textContent=new Date(Y,M-1,1).toLocaleDateString(t.loc,{month:"long",year:"numeric"});
+  $("wk").replaceChildren(...t.wd.map(w=>el("span",null,w)));
+  const off=(new Date(Y,M-1,1).getDay()+6)%7,n=new Date(Y,M,0).getDate(),g=[];
+  for(let i=0;i<off;i++)g.push(el("span","d pad"));
+  for(let d=1;d<=n;d++){const k=view+"-"+String(d).padStart(2,"0");
+    if(days[k]){const b=el("button","d has",String(d));b.type="button";b.setAttribute("aria-pressed",k===sel?"true":"false");b.addEventListener("click",()=>{sel=k;draw()});g.push(b)}
+    else g.push(el("span","d",String(d)))}
+  $("grid").replaceChildren(...g);
+  const months=[...new Set(keys.map(ym))];const i=months.indexOf(view);
+  $("prev").disabled=i<=0;$("next").disabled=i<0||i>=months.length-1;
+  $("prev").onclick=()=>{if(i>0){view=months[i-1];draw()}};$("next").onclick=()=>{if(i<months.length-1){view=months[i+1];draw()}};
+  const box=$("day");box.replaceChildren();
+  if(sel&&days[sel]){const q=sel.split("-");box.append(el("p","dt",q[2]+"."+q[1]+"."+q[0]));
+    const tb=el("table");days[sel].forEach(r=>{const tr=el("tr");r.forEach((c,j)=>{const td=el("td",j===r.length-1?(/^[−-]/.test(c)?"mn":"pl"):null,c);tr.append(td)});tb.append(tr)});box.append(tb)}};
+const setLang=l=>{lang=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==="he"?"rtl":"ltr";document.title=t.doc;
+  document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(v!=null)e.textContent=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false"));
+  try{localStorage.setItem("lang",l)}catch(e){}
+  if(view)draw()};
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+setLang(lang);
+fetch("reports.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  days=parse(t);keys=Object.keys(days).sort();if(!keys.length)return;
+  const want=new URLSearchParams(location.search).get("day");
+  sel=(want&&days[want])?want:keys[keys.length-1];view=ym(sel);draw()
+}).catch(()=>{$("day").append(el("p","empty","—"))});
+})();
+</script>
+</body>
+</html>
