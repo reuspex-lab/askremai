@@ -67,6 +67,22 @@ td.pl{color:var(--acc)}td.mn{color:var(--neg)}td.zr{color:var(--ink)}
 .empty{color:var(--mut)}
 footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14px}
 @media(max-width:480px){.wk,.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.d{width:auto;aspect-ratio:1;height:auto}.brand span{display:none}table{font-size:14px}th,td{padding-inline:6px}}
+/* 17.12 READABILITY: larger type, more contrast, no glow (visual only) */
+:root{--ink:#F1F5F9;--mut:#CBD5E1}
+*{text-shadow:none!important}
+.about p,p:not(.eyebrow):not(.dt){font-size:20px;line-height:1.6}
+.back,.lang button{font-size:17px}
+.lang button{min-width:40px;min-height:40px}
+.eyebrow{color:var(--mut);font-size:13px}
+.mon,.d,table{font-size:16px}
+.d{font-size:16px}
+.d:not(.has){color:rgba(203,213,225,.45)}
+.wk span{font-size:13px;color:var(--mut)}
+.dt{font-size:16px;color:var(--mut)}
+th{font-size:14px;color:var(--mut)}
+td{font-size:16px}
+footer{font-size:16px}
+@media(max-width:480px){table{font-size:16px}td{font-size:16px}th,td{padding-inline:5px}.lang button{min-width:36px}.back{padding:0 10px}}
 </style>
 </head>
 <body>

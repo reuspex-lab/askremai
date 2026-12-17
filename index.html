@@ -818,6 +818,24 @@ section.pcs{padding-block:clamp(80px,9vw,96px) 0}
 }
 [dir=rtl] .rpt table,[dir=rtl] #rpDay table{direction:ltr}
 [dir=rtl] .rcal-grid,[dir=rtl] .rcal-wk{direction:rtl}
+/* 17.12 READABILITY: larger type, more contrast, no glow (visual only) */
+:root{--ink:#F1F5F9;--mut:#CBD5E1}
+*{text-shadow:none!important}
+body{color:#F1F5F9}
+p,li,.hero .lead,.hero .lead span,.pcs-card p,.abtx p,.glow,.sub,.card p,.pc p,.case .d,.xtx,.p3txt{font-size:20px!important;line-height:1.6!important;color:#F1F5F9!important}
+.hero .lead{max-width:680px!important}
+.pcs-card p{max-width:none}
+.btn,.pcs-btn,.wab,.tnav a,.fvb,.rbtn,.pill,.hd .btn,.lcur,.lang button{font-size:17px!important}
+.pcs-btn{min-height:44px;padding:6px 16px;white-space:normal!important;text-align:center;line-height:1.25}
+.pcs-tag,.badge,.note,.small,.dsc,.vnote,footer,.rcal-wk span,.racc,.racc li{color:#CBD5E1!important}
+.pcs-tag{font-size:13px!important}
+footer{font-size:16px!important}
+.rcd,.rpt table,.rpt td,#rpDay table{font-size:16px!important}
+.rpt th{font-size:14px!important;color:#CBD5E1!important}
+@media (max-width:720px){
+ .pcs-links{grid-template-columns:minmax(0,1fr)!important}
+ .pcs-btn{font-size:17px!important;padding:6px 12px}
+}
 </style>
 </head>
 <body>
