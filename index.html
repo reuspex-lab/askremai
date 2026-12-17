@@ -836,6 +836,17 @@ footer{font-size:16px!important}
  .pcs-links{grid-template-columns:minmax(0,1fr)!important}
  .pcs-btn{font-size:17px!important;padding:6px 12px}
 }
+/* 17.12 studio buttons: 2 rows (desktop 4+4), 2 columns on phone, video button centered below */
+.pcs-links{display:grid!important;grid-template-columns:repeat(4,auto)!important;gap:10px!important}
+.pcs-links .pcs-btn{padding:6px 10px;white-space:nowrap!important;width:100%}
+.pcs-links .pcs-btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:min(280px,100%)}
+.pcs-vid{margin-top:14px!important}
+.pcs-vid .pcs-btn{min-width:min(280px,100%);border-color:rgba(16,185,129,.45)}
+@media (max-width:720px){
+ .pcs-links{grid-template-columns:repeat(2,auto)!important;gap:8px!important}
+ .pcs-links .pcs-btn{padding:6px 6px}
+}
+@media (max-width:380px){.pcs-links .pcs-btn,.pcs-vid .pcs-btn{font-size:15px!important}}
 </style>
 </head>
 <body>
