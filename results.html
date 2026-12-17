@@ -35,7 +35,7 @@ main{padding-block:clamp(48px,7vw,80px) clamp(72px,8vw,96px)}
 h1{margin:0 0 clamp(28px,4vw,40px);font-size:clamp(30px,4.4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,28px)}
 .card+.card{margin-top:16px}
-.about p{margin:0;color:var(--ink);max-width:62ch;text-wrap:pretty}
+.about p{margin:0 0 12px;color:var(--ink);max-width:62ch;text-wrap:pretty}
 .stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:18px 0 4px}
 .stat b{font:600 clamp(26px,3.4vw,34px)/1.1 "JetBrains Mono",monospace;color:var(--acc)}
 .stat span{color:var(--mut);font-size:15px}
@@ -82,7 +82,8 @@ footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14
 
   <section class="card about" aria-labelledby="t1">
     <h2 id="t1" data-k="aboutH">Счета и боты</h2>
-    <p data-k="about">Парк торговых ботов на базе Claude Code и MT5, который продолжает расти. Каждая идея сначала проверяется на исторических данных, а в работе боты следуют строгим правилам риска.</p>
+    <p data-k="about">FTMO — форекс (MT5), Topstep — фьючерсы. В работе три реальных счёта: один на FTMO и два на Topstep. Ещё один демо-счёт служит полигоном: на нём проверяются все новые боты, которых я собираю с помощью Claude Code.</p>
+    <p data-k="about2">Боты работают по алгоритмической логике входа, сопровождения и выхода из сделок. Риск и лимиты контролируются автоматически, сбои связи и исполнения не ломают работу, а каждый результат учитывается.</p>
     <div class="stat"><b>$500,000</b><span data-k="statL">на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k</span></div>
     <ul class="acc">
       <li><b>#1</b><span data-k="a1">FTMO $100K</span></li>
@@ -106,19 +107,19 @@ footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14
 (()=>{
 const T={
  ru:{back:"На главную",eyebrow:"ТРЕЙДИНГ · ТОРГОВЫЕ БОТЫ",title:"История результатов",aboutH:"Счета и боты",
-  about:"Парк торговых ботов на базе Claude Code и MT5, который продолжает расти. Каждая идея сначала проверяется на исторических данных, а в работе боты следуют строгим правилам риска.",
+  about:"FTMO — форекс (MT5), Topstep — фьючерсы. В работе три реальных счёта: один на FTMO и два на Topstep. Ещё один демо-счёт служит полигоном: на нём проверяются все новые боты, которых я собираю с помощью Claude Code.",about2:"Боты работают по алгоритмической логике входа, сопровождения и выхода из сделок. Риск и лимиты контролируются автоматически, сбои связи и исполнения не ломают работу, а каждый результат учитывается.",
   statL:"на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"Результаты по дням",foot:"Рэм Морев · 2026",doc:"История результатов — AskRem AI",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],loc:"ru-RU"},
  en:{back:"Home",eyebrow:"TRADING · TRADING BOTS",title:"Results history",aboutH:"Accounts and bots",
-  about:"A growing fleet of trading bots built on Claude Code and MT5. Every idea is tested on historical data first, and live bots follow strict risk rules.",
+  about:"FTMO is forex (MT5), Topstep is futures. Three real accounts are running: one on FTMO and two on Topstep. A separate demo account is the testing ground for every new bot I build with Claude Code.",about2:"The bots follow algorithmic logic for entering, managing and exiting trades. Risk and limits are controlled automatically, connection and execution failures don't break the work, and every result is recorded.",
   statL:"in paid challenges: Topstep $50k and $250k, FTMO $200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"Daily results",foot:"Rem Morev · 2026",doc:"Results history — AskRem AI",wd:["Mo","Tu","We","Th","Fr","Sa","Su"],loc:"en-GB"},
  he:{back:"לדף הבית",eyebrow:"מסחר · בוטים למסחר",title:"היסטוריית תוצאות",aboutH:"חשבונות ובוטים",
-  about:"צי הולך וגדל של בוטים למסחר המבוססים על Claude Code ו־MT5. כל רעיון נבדק קודם על נתונים היסטוריים, ובמסחר עצמו הבוטים פועלים לפי כללי סיכון קפדניים.",
+  about:"⁦FTMO⁩ — פורקס (⁦MT5⁩), ⁦Topstep⁩ — חוזים עתידיים. פועלים שלושה חשבונות אמיתיים: אחד ב־FTMO ושניים ב־Topstep. חשבון דמו נוסף משמש מגרש ניסויים: עליו נבדק כל בוט חדש שאני בונה בעזרת ⁦Claude Code⁩.",about2:"הבוטים פועלים לפי לוגיקה אלגוריתמית של כניסה לעסקאות, ליווי שלהן ויציאה מהן. הסיכון והמגבלות נשלטים אוטומטית, תקלות תקשורת וביצוע לא שוברות את העבודה, וכל תוצאה נרשמת.",
   statL:"באתגרים בתשלום: ⁦Topstep $50k⁩ ו־⁦$250k⁩, ⁦FTMO $200k⁩",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"תוצאות לפי ימים",foot:"רם מורב · 2026",doc:"היסטוריית תוצאות — AskRem AI",wd:["ב","ג","ד","ה","ו","ש","א"],loc:"he-IL"},
  es:{back:"Inicio",eyebrow:"TRADING · BOTS DE TRADING",title:"Historial de resultados",aboutH:"Cuentas y bots",
-  about:"Una flota creciente de bots de trading basados en Claude Code y MT5. Cada idea se prueba primero con datos históricos, y en operación los bots siguen reglas de riesgo estrictas.",
+  about:"FTMO es forex (MT5) y Topstep, futuros. Hay tres cuentas reales en marcha: una en FTMO y dos en Topstep. Una cuenta demo aparte sirve de campo de pruebas para cada bot nuevo que construyo con Claude Code.",about2:"Los bots siguen una lógica algorítmica para entrar, gestionar y salir de las operaciones. El riesgo y los límites se controlan de forma automática, los fallos de conexión y de ejecución no detienen el trabajo y cada resultado queda registrado.",
   statL:"en desafíos pagados: Topstep $50k y $250k, FTMO $200k",a1:"FTMO $100K",a2:"FTMO $200K",a3:"Topstep $50K",a4:"Forex Club",a5:"Topstep $250K",
   calH:"Resultados por día",foot:"Rem Morev · 2026",doc:"Historial de resultados — AskRem AI",wd:["L","M","X","J","V","S","D"],loc:"es-ES"}
 };
