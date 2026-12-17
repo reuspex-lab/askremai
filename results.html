@@ -59,13 +59,14 @@ h2{margin:0 0 16px;font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spaci
 .day{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .dt{font:600 14px "JetBrains Mono",monospace;color:var(--mut);margin:0 0 8px}
 table{width:100%;border-collapse:collapse;font:500 15px "JetBrains Mono",monospace;direction:ltr}
-td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td:first-child{color:var(--mut);width:22%}
-td:nth-child(2){width:22%}
-td.pl{color:var(--acc)}td.mn{color:var(--neg)}
+th{padding:8px;border-bottom:1px solid rgba(255,255,255,.16);font:600 12px "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--mut);text-align:left}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}
+th:nth-child(n+2),td:nth-child(n+2){text-align:right;white-space:nowrap;width:1%}
+td:first-child{color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+td.pl{color:var(--acc)}td.mn{color:var(--neg)}td.zr{color:var(--ink)}
 .empty{color:var(--mut)}
 footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14px}
-@media(max-width:480px){.wk,.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.d{width:auto;aspect-ratio:1;height:auto}.brand span{display:none}table{font-size:14px}}
+@media(max-width:480px){.wk,.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.d{width:auto;aspect-ratio:1;height:auto}.brand span{display:none}table{font-size:14px}th,td{padding-inline:6px}}
 </style>
 </head>
 <body>
@@ -79,20 +80,6 @@ footer{padding:0 var(--gut) 48px;text-align:center;color:var(--mut);font-size:14
 <main class="wrap">
   <p class="eyebrow mono" data-k="eyebrow">ТРЕЙДИНГ · ТОРГОВЫЕ БОТЫ</p>
   <h1 data-k="title">История результатов</h1>
-
-  <section class="card about" aria-labelledby="t1">
-    <h2 id="t1" data-k="aboutH">Счета и боты</h2>
-    <p data-k="about">FTMO — форекс (MT5), Topstep — фьючерсы. В работе три реальных счёта: один на FTMO и два на Topstep. Ещё один демо-счёт служит полигоном: на нём проверяются все новые боты, которых я собираю с помощью Claude Code.</p>
-    <p data-k="about2">Боты работают по алгоритмической логике входа, сопровождения и выхода из сделок. Риск и лимиты контролируются автоматически, сбои связи и исполнения не ломают работу, а каждый результат учитывается.</p>
-    <div class="stat"><b>$500,000</b><span data-k="statL">на оплаченных челленджах: Topstep $50k и $250k, FTMO $200k</span></div>
-    <ul class="acc">
-      <li><b>#1</b><span data-k="a1">FTMO $100K</span></li>
-      <li><b>#2</b><span data-k="a2">FTMO $200K</span></li>
-      <li><b>#3</b><span data-k="a3">Topstep $50K</span></li>
-      <li><b>#4</b><span data-k="a4">Forex Club</span></li>
-      <li><b>#5</b><span data-k="a5">Topstep $250K</span></li>
-    </ul>
-  </section>
 
   <section class="card" aria-labelledby="t2">
     <h2 id="t2" data-k="calH">Результаты по дням</h2>
@@ -128,12 +115,12 @@ if(!T[lang])lang="en";
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 
-/* data: reports.txt — blocks separated by =====, first line DD.MM.YYYY, rows | #N | trades | result | */
+/* data: reports.txt — blocks separated by =====, first line DD.MM.YYYY, rows | account | trades | P&L | */
 let days={},keys=[],sel=null,view=null;
 const parse=t=>{const out={};t.split(/^=+\s*$/m).forEach(b=>{const ls=b.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));const m=ls[0]&&ls[0].match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return;
   const rows=ls.slice(1).filter(l=>l.startsWith("|")).map(l=>l.split("|").map(c=>c.trim()).filter(Boolean));if(rows.length)out[m[3]+"-"+m[2]+"-"+m[1]]=rows});return out};
 const ym=k=>k.slice(0,7);
-const money=c=>{const neg=/^[−-]/.test(c);const v=Math.round(Math.abs(parseFloat(c.replace(/[^0-9.]/g,""))||0));return (neg&&v?"-":"+")+"$"+v};
+const money=c=>{const neg=/^[−-]/.test(c.trim());const v=Math.abs(parseFloat(c.replace(/[^0-9.]/g,""))||0);const f="$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});return v===0?[f,"zr"]:neg?["−"+f,"mn"]:["+"+f,"pl"]};
 const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
   $("mon").textContent=String(M).padStart(2,"0")+"."+Y;
   const off=(new Date(Y,M-1,1).getDay()+6)%7,n=new Date(Y,M,0).getDate(),g=[];
@@ -147,7 +134,7 @@ const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
   $("prev").onclick=()=>{if(i>0){view=months[i-1];draw()}};$("next").onclick=()=>{if(i<months.length-1){view=months[i+1];draw()}};
   const box=$("day");box.replaceChildren();
   if(sel&&days[sel]){const q=sel.split("-");box.append(el("p","dt",q[2]+"."+q[1]+"."+q[0]));
-    const tb=el("table");days[sel].forEach(r=>{const tr=el("tr");r.forEach((c,j)=>{const last=j===r.length-1;const td=el("td",last?(/^[−-]/.test(c)?"mn":"pl"):null,last?money(c):c);tr.append(td)});tb.append(tr)});box.append(tb)}};
+    const tb=el("table"),th=el("thead"),hr=el("tr");["Account","Trades","P&L"].forEach(h=>hr.append(el("th",null,h)));th.append(hr);tb.append(th);const bd=el("tbody");days[sel].forEach(r=>{const tr=el("tr");tr.append(el("td",null,r[0]||""),el("td",null,r[1]||"0"));const [v,c]=money(r[2]||"0");tr.append(el("td",c,v));bd.append(tr)});tb.append(bd);box.append(tb)}};
 const setLang=l=>{lang=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==="he"?"rtl":"ltr";document.title=t.doc;
   document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(v!=null)e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false"));
