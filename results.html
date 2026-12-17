@@ -104,6 +104,8 @@ footer{font-size:16px}
  .rt td.n{text-align:left;font-size:16px}
  .rt td.n::before{content:attr(data-l);display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
 }
+/* 18.12 spread columns evenly on desktop */
+@media(min-width:601px){.rt{table-layout:fixed}.rt th,.rt td{width:auto!important}.rt th:first-child,.rt td.an{width:34%!important}.rt th:nth-child(n+2),.rt td.n{width:22%!important}}
 </style>
 </head>
 <body>
