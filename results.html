@@ -83,7 +83,8 @@ th{font-size:14px;color:var(--mut)}
 td{font-size:16px}
 footer{font-size:16px}
 @media(max-width:480px){table{font-size:16px}td{font-size:16px}th,td{padding-inline:5px}.lang button{min-width:36px}.back{padding:0 10px}}
-/* 18.12 results table: Account · Trades · Day P&L · Balance */
+/* 18.12 results table: Account · Target · Trades · Day P&L · Balance */
+.rt td.tg{color:var(--ink)}
 .rt{table-layout:auto;font-variant-numeric:tabular-nums}
 .rt th{font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.16)}
 .rt td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -97,7 +98,7 @@ footer{font-size:16px}
 @media(max-width:600px){
  .rt thead{display:none}
  .rt,.rt tbody{display:block}
- .rt tr{display:grid;grid-template-columns:.7fr 1.2fr 1.3fr;gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+ .rt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--line)}
  .rt tbody tr:last-child{border-bottom:0}
  .rt td{display:block;padding:0!important;border:0!important}
  .rt td.an{grid-column:1/-1;margin-bottom:6px}
@@ -105,7 +106,7 @@ footer{font-size:16px}
  .rt td.n::before{content:attr(data-l);display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
 }
 /* 18.12 spread columns evenly on desktop */
-@media(min-width:601px){.rt{table-layout:fixed}.rt th,.rt td{width:auto!important}.rt th:first-child,.rt td.an{width:34%!important}.rt th:nth-child(n+2),.rt td.n{width:22%!important}}
+@media(min-width:601px){.rt{table-layout:fixed}.rt th,.rt td{width:auto!important}.rt th:first-child,.rt td.an{width:36%!important;white-space:nowrap!important}.rt th:nth-child(n+2),.rt td.n{width:16%!important}}
 </style>
 </head>
 <body>
@@ -162,7 +163,8 @@ const ym=k=>k.slice(0,7);
 const ACC={"#1":"FTMO $200K","#2":"Topstep $250K","#3":"Topstep $50K","#4":"Forex Club $50K Demo"};
 const fmt=c=>{const t=(c||"").replace(/[^0-9.]/g,"");const v=Math.abs(parseFloat(t)||0);const dec=/\.\d/.test(t)?2:0;return [v,"$"+v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})]};
 const money=c=>{const neg=/^\s*[−-]/.test(c||"");const [v,f]=fmt(c);return v===0?[f,"zr"]:neg?["−"+f,"mn"]:["+"+f,"pl"]};
-const H=["Account","Trades","Day P&L","Balance"];
+const H=["Account","Target","Trades","Day P&L","Balance"];
+const TGT={"#1":"$230,000","#2":"$265,000","#3":"$53,000","#4":"Testing"};
 const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
   $("mon").textContent=String(M).padStart(2,"0")+"."+Y;
   const off=(new Date(Y,M-1,1).getDay()+6)%7,n=new Date(Y,M,0).getDate(),g=[];
@@ -179,9 +181,10 @@ const draw=()=>{const t=T[lang];const [Y,M]=view.split("-").map(Number);
     const tb=el("table","rt"),th=el("thead"),hr=el("tr");H.forEach(h=>hr.append(el("th",null,h)));th.append(hr);tb.append(th);const bd=el("tbody");
     days[sel].forEach(r=>{const tr=el("tr");const id=/^#\d+$/.test(r[0])?r[0]:"";const nm=id?(ACC[id]||""):r[0];
       const a=el("td","an");if(id)a.append(el("span","num",id));a.append(el("span","nm",nm));tr.append(a);
-      const four=r.length>=4;const t1=el("td","n",r[1]||"0");t1.dataset.l=H[1];tr.append(t1);
-      const [v,c]=money(r[2]||"0");const t2=el("td","n "+c,v);t2.dataset.l=H[2];tr.append(t2);
-      const t3=el("td","n bal",four?fmt(r[3])[1]:"—");t3.dataset.l=H[3];tr.append(t3);bd.append(tr)});
+      const four=r.length>=4;const t0=el("td","n tg",TGT[id]||"—");t0.dataset.l=H[1];tr.append(t0);
+      const t1=el("td","n",r[1]||"0");t1.dataset.l=H[2];tr.append(t1);
+      const [v,c]=money(r[2]||"0");const t2=el("td","n "+c,v);t2.dataset.l=H[3];tr.append(t2);
+      const t3=el("td","n bal",four?fmt(r[3])[1]:"—");t3.dataset.l=H[4];tr.append(t3);bd.append(tr)});
     tb.append(bd);box.append(tb)}};
 const setLang=l=>{lang=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==="he"?"rtl":"ltr";document.title=t.doc;
   document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(v!=null)e.textContent=v});
