@@ -82,7 +82,7 @@ def translate(src, lang, page, tr):
     s = set_meta(s, "property", "og:image", f"{SITE}og-{lang}.jpg")
     s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url(lang, page) + m.group(2), s, count=1)
     s = s.replace('<span class="lcl">RU</span>', f'<span class="lcl">{LANG_LABEL[lang]}</span>')
-    s = s.replace("etsy-demo-ru.mp4", f"etsy-demo-{lang}.mp4").replace("etsy-poster-ru.jpg", f"etsy-poster-{lang}.jpg")
+    s = s.replace("etsy-demo-ru.mp4", f"etsy-demo-{lang}.mp4").replace("etsy-cover-ru.jpg", f"etsy-cover-{lang}.jpg")
     for a, b in tr.get("_replace", []):
         s = s.replace(a, b)
 

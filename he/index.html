@@ -97,7 +97,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .pcs-btn:hover,.pcs-btn:focus-visible{border-color:var(--acc);color:var(--acc)}
 .pcs-links .pcs-btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:min(280px,100%);padding-inline:16px}
 .vid{margin:20px 0 0;padding-top:20px;border-top:1px solid var(--line)}
-.vid figcaption{margin-bottom:12px;font-weight:700;font-size:18px;text-align:center}
+.vid figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .vid video{display:block;width:100%;max-width:480px;aspect-ratio:1/1;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:#000;object-fit:contain}
 
 /* skills */
@@ -181,7 +181,7 @@ footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size
         </div>
         <figure class="vid">
           <figcaption data-k="cdV">מרעיון לקוד</figcaption>
-          <video controls preload="none" playsinline width="1080" height="1080" poster="../etsy-poster-he.jpg"><source src="../etsy-demo-he.mp4?v=11" type="video/mp4"></video>
+          <video controls preload="none" playsinline width="1080" height="1080" poster="../etsy-cover-he.jpg"><source src="../etsy-demo-he.mp4?v=11" type="video/mp4"></video>
         </figure>
       </article>
       <article class="pcs-card card">
