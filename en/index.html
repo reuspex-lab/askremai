@@ -95,6 +95,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .pcs-links{display:grid;grid-template-columns:repeat(4,auto);gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .pcs-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:17px;font-weight:600;line-height:1.25;text-align:center;white-space:nowrap;text-decoration:none;transition:border-color .2s,color .2s}
 .pcs-btn:hover,.pcs-btn:focus-visible{border-color:var(--acc);color:var(--acc)}
+.pcs-btn.go{border-color:var(--acc);color:var(--acc);background:rgba(16,185,129,.1)}
+.pcs-btn.go:hover,.pcs-btn.go:focus-visible{background:var(--acc);color:var(--acc-ink)}
 .pcs-links .pcs-btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:min(280px,100%);padding-inline:16px}
 .vid{margin:20px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .vid figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -190,7 +192,7 @@ footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size
         <p class="txt" data-k="cdP2">I develop and test algorithms for trading CFDs and futures. I formalize trading hypotheses: I define signal conditions and the rules for entering, managing and closing a position. I test strategies on historical data with commissions included, and set up daily loss and maximum drawdown controls. I check trade execution in the logs and track results by daily P&amp;L.</p>
         <p class="txt" data-k="cdP2b">The algorithms are being evaluated on three paid challenges: FTMO ($200K) and Topstep ($50K and $250K). $500K is the combined nominal size of the simulated accounts. Daily results are available in the trading calendar.</p>
         <div class="pcs-links">
-          <a class="pcs-btn" href="results.html" data-k="cdR">Results ↗</a>
+          <a class="pcs-btn go" href="results.html" data-k="cdR">Results ↗</a>
         </div>
       </article>
     </div>

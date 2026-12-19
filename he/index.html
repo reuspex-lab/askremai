@@ -95,6 +95,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .pcs-links{display:grid;grid-template-columns:repeat(4,auto);gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .pcs-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:17px;font-weight:600;line-height:1.25;text-align:center;white-space:nowrap;text-decoration:none;transition:border-color .2s,color .2s}
 .pcs-btn:hover,.pcs-btn:focus-visible{border-color:var(--acc);color:var(--acc)}
+.pcs-btn.go{border-color:var(--acc);color:var(--acc);background:rgba(16,185,129,.1)}
+.pcs-btn.go:hover,.pcs-btn.go:focus-visible{background:var(--acc);color:var(--acc-ink)}
 .pcs-links .pcs-btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:min(280px,100%);padding-inline:16px}
 .vid{margin:20px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .vid figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -190,7 +192,7 @@ footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size
         <p class="txt" data-k="cdP2">אני מפתח ובודק אלגוריתמים למסחר ב־⁦CFD⁩ ובחוזים עתידיים. אני מנסח השערות מסחר: מגדיר את תנאי היווצרות האות ואת כללי הכניסה, הניהול והסגירה של פוזיציה. אני בודק אסטרטגיות על נתונים היסטוריים כולל עמלות, ומגדיר בקרה על הפסד יומי ועל ירידה מקסימלית. את ביצוע העסקאות אני בודק לפי הלוגים, ואת התוצאות עוקב לפי ⁦P&amp;L⁩ יומי.</p>
         <p class="txt" data-k="cdP2b">האלגוריתמים עוברים הערכה בשלושה אתגרים בתשלום: ⁦FTMO⁩ (⁦$200K⁩) ו־⁦Topstep⁩ (⁦$50K⁩ ו־⁦$250K⁩). ⁦$500K⁩ הוא הגודל הנומינלי הכולל של החשבונות המדומים. התוצאות היומיות זמינות בלוח המסחר.</p>
         <div class="pcs-links">
-          <a class="pcs-btn" href="results.html" data-k="cdR">תוצאות ↗</a>
+          <a class="pcs-btn go" href="results.html" data-k="cdR">תוצאות ↗</a>
         </div>
       </article>
     </div>
