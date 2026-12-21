@@ -1,0 +1,50 @@
+{
+ "en": {
+  "back": "Home",
+  "eyebrow": "TRADING · TRADING BOTS",
+  "title": "Results history",
+  "aboutH": "Accounts and bots",
+  "about": "FTMO is forex (MT5), Topstep is futures. Three simulated challenge accounts are running: one on FTMO and two on Topstep. A separate demo account is the testing ground for every new bot I build with Claude Code.",
+  "about2": "The bots follow algorithmic logic for entering, managing and exiting trades. Risk and limits are controlled automatically, connection and execution failures don't break the work, and every result is recorded.",
+  "statL": "in paid challenges: Topstep $50k and $250k, FTMO $200k",
+  "a4": "Forex Club $50K — demo account for testing",
+  "tgt": "Target is the goal balance: the account has to grow to this amount to pass every stage of the challenge. The demo account has no target; it is where the bots are tested.",
+  "calH": "Daily results",
+  "foot": "Rem Morev · 2026",
+  "_title": "Trading bot results history — Rem Morev",
+  "_desc": "Daily results of Rem Morev’s trading bots on FTMO and Topstep challenges and a Forex Club demo account: trades, daily P&L, balance and target balance for each account.",
+  "_locale": "en_US"
+ },
+ "he": {
+  "back": "לדף הבית",
+  "eyebrow": "מסחר · בוטים למסחר",
+  "title": "היסטוריית תוצאות",
+  "aboutH": "חשבונות ובוטים",
+  "about": "⁦FTMO⁩ — פורקס (⁦MT5⁩), ⁦Topstep⁩ — חוזים עתידיים. פועלים שלושה חשבונות אתגר מדומים: אחד ב־FTMO ושניים ב־Topstep. חשבון דמו נוסף משמש מגרש ניסויים: עליו נבדק כל בוט חדש שאני בונה בעזרת ⁦Claude Code⁩.",
+  "about2": "הבוטים פועלים לפי לוגיקה אלגוריתמית של כניסה לעסקאות, ליווי שלהן ויציאה מהן. הסיכון והמגבלות נשלטים אוטומטית, תקלות תקשורת וביצוע לא שוברות את העבודה, וכל תוצאה נרשמת.",
+  "statL": "באתגרים בתשלום: ⁦Topstep $50k⁩ ו־⁦$250k⁩, ⁦FTMO $200k⁩",
+  "a4": "⁦Forex Club $50K⁩ — חשבון דמו לבדיקות",
+  "tgt": "⁦Target⁩ (יעד) — היתרה שאליה החשבון צריך להגיע כדי לעבור את כל שלבי האתגר. לחשבון הדמו אין יעד: עליו הבוטים עוברים בדיקות.",
+  "calH": "תוצאות לפי ימים",
+  "foot": "רם מורב · 2026",
+  "_title": "היסטוריית תוצאות של בוטים למסחר — רם מורב",
+  "_desc": "תוצאות יומיות של הבוטים למסחר של רם מורב באתגרי FTMO ו־Topstep ובחשבון דמו של Forex Club: עסקאות, P&L יומי, יתרה ויתרת יעד לכל חשבון.",
+  "_locale": "he_IL"
+ },
+ "es": {
+  "back": "Inicio",
+  "eyebrow": "TRADING · BOTS DE TRADING",
+  "title": "Historial de resultados",
+  "aboutH": "Cuentas y bots",
+  "about": "FTMO es forex (MT5) y Topstep, futuros. Hay tres cuentas simuladas de desafío en marcha: una en FTMO y dos en Topstep. Una cuenta demo aparte sirve de campo de pruebas para cada bot nuevo que construyo con Claude Code.",
+  "about2": "Los bots siguen una lógica algorítmica para entrar, gestionar y salir de las operaciones. El riesgo y los límites se controlan de forma automática, los fallos de conexión y de ejecución no detienen el trabajo y cada resultado queda registrado.",
+  "statL": "en desafíos pagados: Topstep $50k y $250k, FTMO $200k",
+  "a4": "Forex Club $50K — cuenta demo de pruebas",
+  "tgt": "Target (objetivo) es el saldo meta: la cuenta debe crecer hasta esa cifra para superar todas las fases del desafío. La cuenta demo no tiene objetivo; en ella se prueban los bots.",
+  "calH": "Resultados por día",
+  "foot": "Rem Morev · 2026",
+  "_title": "Historial de resultados de los bots de trading — Rem Morev",
+  "_desc": "Resultados diarios de los bots de trading de Rem Morev en los desafíos de FTMO y Topstep y en una cuenta demo de Forex Club: operaciones, P&L diario, saldo y saldo objetivo de cada cuenta.",
+  "_locale": "es_ES"
+ }
+}

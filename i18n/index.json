@@ -1,0 +1,146 @@
+{
+ "en": {
+  "h1a": "Vibe coding and AI solutions",
+  "h1b": "for business and trading.",
+  "l1": "Full-cycle marketplace automation (premium-style photo and video, product listings, SEO and attributes).",
+  "l2": "Algorithmic trading: design, testing on historical data and automated trading by set rules.",
+  "waB": "Message me on WhatsApp",
+  "cdTag1": "MARKETPLACES · AUTOMATION",
+  "cdP1": "The Gennady Dvorkin studio was launched on three online galleries: ArtMajeur, Saatchi Art and Artprice. Titles, descriptions and listings for every work were prepared with the help of AI. That experience became the basis of an automated pipeline for the Etsy shop: photo processing, SEO descriptions and tags, and listing drafts are generated automatically. The next stage is a social media pipeline: video reels and their captions are generated automatically and, after review, published with no manual steps.",
+  "cdV": "From idea to code",
+  "cdTag2": "TRADING · TRADING BOTS",
+  "cdT2": "Algorithmic trading",
+  "cdP2": "I develop and test algorithms for trading CFDs and futures. I formalize trading hypotheses: I define signal conditions and the rules for entering, managing and closing a position. I test strategies on historical data with commissions included, and set up daily loss and maximum drawdown controls. I check trade execution in the logs and track results by daily P&L.",
+  "cdP2b": "The algorithms are being evaluated on three paid challenges: FTMO ($200K) and Topstep ($50K and $250K). $500K is the combined nominal size of the simulated accounts. Daily results are available in the trading calendar.",
+  "cdR": "Results ↗",
+  "ab1": "I’m Rem Morev. I’m one minute to 60. It’s not easy to keep up with the young, but I’ll give it a try. Since 2025 I’ve been vibe coding: I build websites, automate work with marketplaces and social media, and develop trading robots.",
+  "ab2": "Got a task? Message me on WhatsApp.",
+  "foot": "Rem Morev · 2026",
+  "skH": "Skills and tools",
+  "sk1": "AI and development",
+  "sk1a": "Vibe coding",
+  "sk2": "Algorithmic trading",
+  "sk2a": "Testing on historical data",
+  "sk2b": "Daily loss and drawdown control",
+  "sk2c": "Execution log analysis",
+  "sk2d": "CFDs and futures",
+  "sk3": "Marketplaces and content",
+  "sk3a": "SEO descriptions, tags and attributes",
+  "sk3b": "Photo and video processing",
+  "sk3c": "Social media autoposting",
+  "cv": "Download CV",
+  "_title": "Rem Morev — vibe coding and AI solutions for business and trading",
+  "_desc": "AI-powered marketplace automation and algorithmic trading. Case study: Gennady Dvorkin Studio (Etsy, online galleries, social media). Trading bots on FTMO and Topstep challenges with daily results.",
+  "_locale": "en_US",
+  "_replace": [
+   [
+    "aria-label=\"Рэм Морев\"",
+    "aria-label=\"Rem Morev\""
+   ],
+   [
+    "alt=\"Рэм Морев\"",
+    "alt=\"Rem Morev\""
+   ],
+   [
+    "aria-label=\"Проекты\"",
+    "aria-label=\"Projects\""
+   ]
+  ]
+ },
+ "he": {
+  "h1a": "וייב־קודינג ופתרונות בינה מלאכותית",
+  "h1b": "לעסקים ולמסחר.",
+  "l1": "אוטומציה מלאה לחנויות במרקטפלייסים (צילום ווידאו בסגנון פרימיום, מילוי כרטיסי מוצר, SEO ומאפיינים).",
+  "l2": "מסחר אלגוריתמי: תכנון, בדיקה על נתונים היסטוריים ומסחר אוטומטי לפי כללים מוגדרים.",
+  "waB": "כתבו לי בוואטסאפ",
+  "cdTag1": "מרקטפלייסים · אוטומציה",
+  "cdP1": "עבור הסטודיו של גנאדי דבורקין הוקמו שלוש גלריות מקוונות: ⁦ArtMajeur⁩, ⁦Saatchi Art⁩ ו־⁦Artprice⁩. השמות, התיאורים וכרטיסי כל העבודות הוכנו בעזרת ⁦AI⁩. הניסיון הזה היה הבסיס לפייפליין אוטומטי לחנות ב־⁦Etsy⁩: עיבוד תמונות, יצירת תיאורי ⁦SEO⁩ ותגיות והכנת טיוטות של כרטיסי מוצר מתבצעים באופן אוטומטי. בשלב הבא הוקם פייפליין לרשתות החברתיות: סרטוני רילס והטקסטים שלהם נוצרים אוטומטית, ולאחר בדיקה הפרסום מתבצע ללא עבודה ידנית.",
+  "cdV": "מרעיון לקוד",
+  "cdTag2": "מסחר · בוטים למסחר",
+  "cdT2": "מסחר אלגוריתמי",
+  "cdP2": "אני מפתח ובודק אלגוריתמים למסחר ב־⁦CFD⁩ ובחוזים עתידיים. אני מנסח השערות מסחר: מגדיר את תנאי היווצרות האות ואת כללי הכניסה, הניהול והסגירה של פוזיציה. אני בודק אסטרטגיות על נתונים היסטוריים כולל עמלות, ומגדיר בקרה על הפסד יומי ועל ירידה מקסימלית. את ביצוע העסקאות אני בודק לפי הלוגים, ואת התוצאות עוקב לפי ⁦P&L⁩ יומי.",
+  "cdP2b": "האלגוריתמים עוברים הערכה בשלושה אתגרים בתשלום: ⁦FTMO⁩ (⁦$200K⁩) ו־⁦Topstep⁩ (⁦$50K⁩ ו־⁦$250K⁩). ⁦$500K⁩ הוא הגודל הנומינלי הכולל של החשבונות המדומים. התוצאות היומיות זמינות בלוח המסחר.",
+  "cdR": "תוצאות ↗",
+  "ab1": "אני רם מורב. בן 60 פחות דקה. לא קל להתחרות בצעירים, אבל אני אנסה. מאז 2025 אני עוסק בווייבקודינג: בונה אתרים, עושה אוטומציה לעבודה עם מרקטפלייסים ורשתות חברתיות ומפתח רובוטים למסחר.",
+  "ab2": "יש לכם משימה? כתבו לי בוואטסאפ.",
+  "foot": "רם מורב · 2026",
+  "skH": "כישורים וכלים",
+  "sk1": "בינה מלאכותית ופיתוח",
+  "sk1a": "וייב־קודינג",
+  "sk2": "מסחר אלגוריתמי",
+  "sk2a": "בדיקה על נתונים היסטוריים",
+  "sk2b": "בקרת הפסד יומי וירידה",
+  "sk2c": "ניתוח לוגים של ביצוע",
+  "sk2d": "⁦CFD⁩ וחוזים עתידיים",
+  "sk3": "מרקטפלייסים ותוכן",
+  "sk3a": "תיאורי ⁦SEO⁩, תגיות ומאפיינים",
+  "sk3b": "עיבוד תמונות ווידאו",
+  "sk3c": "פרסום אוטומטי ברשתות החברתיות",
+  "cv": "הורדת קורות חיים",
+  "_title": "רם מורב — וייב־קודינג ופתרונות בינה מלאכותית לעסקים ולמסחר",
+  "_desc": "אוטומציה למרקטפלייסים בעזרת בינה מלאכותית ומסחר אלגוריתמי. מקרה בוחן: הסטודיו של גנאדי דבורקין (Etsy, גלריות מקוונות, רשתות חברתיות). בוטים למסחר באתגרי FTMO ו־Topstep עם תוצאות יומיות.",
+  "_locale": "he_IL",
+  "_replace": [
+   [
+    "aria-label=\"Рэм Морев\"",
+    "aria-label=\"רם מורב\""
+   ],
+   [
+    "alt=\"Рэм Морев\"",
+    "alt=\"רם מורב\""
+   ],
+   [
+    "aria-label=\"Проекты\"",
+    "aria-label=\"פרויקטים\""
+   ]
+  ]
+ },
+ "es": {
+  "h1a": "Vibe coding y soluciones de IA",
+  "h1b": "para negocios y trading.",
+  "l1": "Automatización completa de marketplaces (foto y vídeo de estilo premium, fichas de producto, SEO y atributos).",
+  "l2": "Trading algorítmico: diseño, pruebas con datos históricos y trading automatizado según reglas definidas.",
+  "waB": "Escríbame por WhatsApp",
+  "cdTag1": "MARKETPLACES · AUTOMATIZACIÓN",
+  "cdP1": "Para el estudio de Gennady Dvorkin se pusieron en marcha tres galerías online: ArtMajeur, Saatchi Art y Artprice. Los títulos, las descripciones y las fichas de todas las obras se prepararon con ayuda de IA. Esa experiencia sentó la base de un pipeline automatizado para la tienda de Etsy: el procesamiento de fotos, la generación de descripciones SEO y etiquetas y la creación de borradores de fichas se realizan automáticamente. En la siguiente etapa se configuró un pipeline para redes sociales: los reels de vídeo y sus textos se generan automáticamente y, tras la revisión, se publican sin intervención manual.",
+  "cdV": "De la idea al código",
+  "cdTag2": "TRADING · BOTS DE TRADING",
+  "cdT2": "Trading algorítmico",
+  "cdP2": "Desarrollo y pruebo algoritmos para operar con CFD y futuros. Formalizo hipótesis de trading: defino las condiciones de la señal y las reglas de entrada, gestión y cierre de la posición. Pruebo las estrategias con datos históricos incluyendo comisiones y configuro el control de la pérdida diaria y del drawdown máximo. Verifico la ejecución de las operaciones en los registros y sigo los resultados por el P&L diario.",
+  "cdP2b": "Los algoritmos se están evaluando en tres desafíos pagados: FTMO ($200K) y Topstep ($50K y $250K). $500K es el nominal total de las cuentas simuladas. Los resultados diarios están disponibles en el calendario de trading.",
+  "cdR": "Resultados ↗",
+  "ab1": "Soy Rem Morev. Me falta un minuto para los 60. No es fácil competir con los jóvenes, pero lo intentaré. Desde 2025 hago vibe coding: creo sitios web, automatizo el trabajo con marketplaces y redes sociales y desarrollo robots de trading.",
+  "ab2": "¿Tiene una tarea? Escríbame por WhatsApp.",
+  "foot": "Rem Morev · 2026",
+  "skH": "Habilidades y herramientas",
+  "sk1": "IA y desarrollo",
+  "sk1a": "Vibe coding",
+  "sk2": "Trading algorítmico",
+  "sk2a": "Pruebas con datos históricos",
+  "sk2b": "Control de pérdida diaria y drawdown",
+  "sk2c": "Análisis de registros de ejecución",
+  "sk2d": "CFD y futuros",
+  "sk3": "Marketplaces y contenido",
+  "sk3a": "Descripciones SEO, etiquetas y atributos",
+  "sk3b": "Procesamiento de fotos y vídeo",
+  "sk3c": "Publicación automática en redes",
+  "cv": "Descargar CV",
+  "_title": "Rem Morev — vibe coding y soluciones de IA para negocios y trading",
+  "_desc": "Automatización de marketplaces con IA y trading algorítmico. Caso: Gennady Dvorkin Studio (Etsy, galerías online, redes sociales). Bots de trading en desafíos de FTMO y Topstep con resultados diarios.",
+  "_locale": "es_ES",
+  "_replace": [
+   [
+    "aria-label=\"Рэм Морев\"",
+    "aria-label=\"Rem Morev\""
+   ],
+   [
+    "alt=\"Рэм Морев\"",
+    "alt=\"Rem Morev\""
+   ],
+   [
+    "aria-label=\"Проекты\"",
+    "aria-label=\"Proyectos\""
+   ]
+  ]
+ }
+}
