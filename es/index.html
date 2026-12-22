@@ -98,9 +98,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .pcs-btn.go{border-color:var(--acc);color:var(--acc);background:rgba(16,185,129,.1)}
 .pcs-btn.go:hover,.pcs-btn.go:focus-visible{background:var(--acc);color:var(--acc-ink)}
 .pcs-links .pcs-btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:min(280px,100%);padding-inline:16px}
-.vid{margin:20px 0 0;padding-top:20px;border-top:1px solid var(--line)}
-.vid figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.vid video{display:block;width:100%;max-width:480px;aspect-ratio:1/1;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:#000;object-fit:contain}
 
 /* skills */
 .sec-h{margin-bottom:20px;font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:800}
@@ -118,6 +115,21 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .abp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 
 footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size:16px}
+
+/* desktop only (phones and tablets keep the rules above): wider column,
+   first screen fills the window and ends at the contact buttons */
+@media (min-width:1024px){
+  :root{--col:1040px}
+  .hero{display:flex;align-items:center;min-height:calc(100vh - 77px);min-height:calc(100svh - 77px);padding-block:48px}
+  .hero .wrap{width:100%}
+  .hero h1{max-width:none;margin-bottom:28px;font-size:clamp(48px,4.2vw,72px);line-height:1.1}
+  .lead{max-width:860px;margin-bottom:40px}
+  .lead.txt{font-size:clamp(22px,1.6vw,27px);line-height:1.55}
+  .lead span+span{margin-top:16px}
+  .hero .btn{min-height:62px;padding:14px 30px;gap:12px;font-size:20px}
+  .hero .btn svg{width:26px;height:26px}
+  .hero .btn .em{font-size:19px}
+}
 
 @media (max-width:720px){
   .hd{flex-wrap:wrap;gap:4px 10px;padding-block:8px}
@@ -181,10 +193,9 @@ footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size
           <a class="pcs-btn" href="https://www.youtube.com/@GennadyDvorkin" target="_blank" rel="noopener">YouTube ↗</a>
           <a class="pcs-btn" href="https://www.tiktok.com/@gennady.dvorkin" target="_blank" rel="noopener">TikTok ↗</a>
         </div>
-        <figure class="vid">
-          <figcaption data-k="cdV">De la idea al código</figcaption>
-          <video controls preload="none" playsinline width="1080" height="1080" poster="../etsy-cover-es.jpg"><source src="../etsy-demo-es.mp4?v=11" type="video/mp4"></video>
-        </figure>
+        <div class="pcs-links">
+          <a class="pcs-btn" href="../etsy-demo-es.mp4?v=11" target="_blank" rel="noopener"><span data-k="cdV">De la idea al código</span>&nbsp;↗</a>
+        </div>
       </article>
       <article class="pcs-card card">
         <p class="tag mono" data-k="cdTag2">TRADING · BOTS DE TRADING</p>
