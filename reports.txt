@@ -3,6 +3,13 @@
 // #1 FTMO $200K · #2 Topstep $250K · #3 Topstep $50K · #4 Forex Club $50K Demo
 // Колонки: | # | Orders | Day P/L | Balance |
 =====
+24.12.2026
+| # | Orders | Day P/L | Balance |
+| #1 | 0 | -$2 | $208166 |
+| #2 | 6 | -$723 | $251882 |
+| #3 | 4 | -$291 | $52222 |
+| #4 | 2 | +$1087 | $65396 |
+=====
 23.12.2026
 | # | Orders | Day P/L | Balance |
 | #1 | 4 | +$2023 | $208168 |
