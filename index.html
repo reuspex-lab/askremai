@@ -99,6 +99,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .pcs-btn.go{border-color:var(--acc);color:var(--acc);background:rgba(16,185,129,.1)}
 .pcs-btn.go:hover,.pcs-btn.go:focus-visible{background:var(--acc);color:var(--acc-ink)}
 .pcs-links .pcs-btn:only-child{grid-column:1/-1;justify-self:center;width:auto;min-width:min(280px,100%);padding-inline:16px}
+.pcs-btn.gh-btn svg{width:18px;height:18px;flex:none;margin-right:8px}
+.pcs-links.two{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center}
 
 /* skills */
 .sec-h{margin-bottom:20px;font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:800}
@@ -116,6 +118,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-f
 .abp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 
 footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size:16px}
+footer .fsep{margin:0 10px}footer .gh{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;vertical-align:middle;transition:color .2s}footer .gh svg{width:18px;height:18px}footer .gh:hover,footer .gh:focus-visible{color:var(--acc)}
 
 /* desktop only (phones and tablets keep the rules above): wider column,
    first screen fills the window and ends at the contact buttons */
@@ -194,8 +197,9 @@ footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size
           <a class="pcs-btn" href="https://www.youtube.com/@GennadyDvorkin" target="_blank" rel="noopener">YouTube ↗</a>
           <a class="pcs-btn" href="https://www.tiktok.com/@gennady.dvorkin" target="_blank" rel="noopener">TikTok ↗</a>
         </div>
-        <div class="pcs-links">
+        <div class="pcs-links two">
           <a class="pcs-btn go" href="etsy-demo-ru.mp4?v=11" target="_blank" rel="noopener"><span data-k="cdV">От идеи до кода</span>&nbsp;↗</a>
+          <a class="pcs-btn gh-btn" href="https://github.com/reuspex-lab/etsy-assistant" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-k="cdGh">Код на GitHub</span>&nbsp;↗</a>
         </div>
       </article>
       <article class="pcs-card card">
@@ -247,7 +251,7 @@ footer{padding:40px var(--gut) 56px;text-align:center;color:var(--mut);font-size
   </div>
 </section>
 </main>
-<footer data-k="foot">Рэм Морев · 2026</footer>
+<footer><span data-k="foot">Рэм Морев · 2026</span><span class="fsep" aria-hidden="true">·</span><a class="gh" href="https://github.com/reuspex-lab" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></footer>
 
 <script>
 (()=>{const dd=document.querySelector(".ldd"),b=dd.querySelector(".lcur");
